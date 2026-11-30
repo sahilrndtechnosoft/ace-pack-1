@@ -32,11 +32,21 @@ export const Footer: React.FC<FooterProps> = ({ initialSettings, initialCategori
           setLiveSettings(data.settings.footer_settings);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const site = withDefaults(footerDefaults, liveSettings);
   const { phoneNumbers, domesticEmail, exportEmail } = site;
+
+  const phoneList = (phoneNumbers || '')
+    .split('/')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const exportEmailList = (exportEmail || '')
+    .split('/')
+    .map((s) => s.trim())
+    .filter(Boolean);
 
   const pathname = usePathname();
   // Hide footer in admin dashboard or on immersive exhibitions 3D gallery
@@ -67,10 +77,10 @@ export const Footer: React.FC<FooterProps> = ({ initialSettings, initialCategori
               </div>
             </Link>
             <p className="text-sm text-gray-600 leading-relaxed max-w-md mb-6">{site.description}</p>
-            <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-[#b99750]/40 text-xs font-semibold text-[#8c6f2a] shadow-2xs">
+            {/* <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-[#b99750]/40 text-xs font-semibold text-[#8c6f2a] shadow-2xs">
               <ShieldCheck className="w-4 h-4 text-[#b99750] shrink-0" />
               <span>{site.badge}</span>
-            </div>
+            </div> */}
           </div>
 
           <div className="lg:col-span-4">
@@ -100,28 +110,94 @@ export const Footer: React.FC<FooterProps> = ({ initialSettings, initialCategori
         </div>
 
         {/* Contact strip */}
-        <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-4 py-8 border-t border-b border-[#E6DBC6] text-xs text-gray-700">
-          <li className="flex items-start gap-2.5">
-            <MapPin className="w-4 h-4 text-[#b99750] shrink-0 mt-0.5" />
-            <span>Unit 1: {site.unit1Address}</span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <MapPin className="w-4 h-4 text-[#b99750] shrink-0 mt-0.5" />
-            <span>Unit 2: {site.unit2Address}</span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <PhoneCall className="w-4 h-4 text-[#b99750] shrink-0 mt-0.5" />
-            <span>{phoneNumbers}</span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <Mail className="w-4 h-4 text-[#b99750] shrink-0 mt-0.5" />
-            <span>
-              Domestic: {domesticEmail}
-              <br />
-              Export: {exportEmail}
-            </span>
-          </li>
-        </ul>
+        <div className="py-6 border-t border-b border-[#E6DBC6] text-xs text-gray-700 flex flex-col gap-3.5">
+          {/* Row 1: Manufacturing Plant Addresses */}
+          {(site.unit1Address || site.unit2Address) && (
+            <div className={`grid grid-cols-1 ${site.unit1Address && site.unit2Address ? 'xl:grid-cols-2' : ''} gap-x-10 gap-y-2.5`}>
+              {site.unit1Address && (
+                <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+                  <MapPin className="w-4 h-4 text-[#b99750] shrink-0 mt-0.5 sm:mt-0" />
+                  <span className="leading-relaxed">
+                    <strong className="font-semibold text-gray-900">Unit 1:</strong>{' '}
+                    {site.unit1Address}
+                  </span>
+                </div>
+              )}
+              {site.unit2Address && (
+                <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+                  <MapPin className="w-4 h-4 text-[#b99750] shrink-0 mt-0.5 sm:mt-0" />
+                  <span className="leading-relaxed">
+                    <strong className="font-semibold text-gray-900">Unit 2:</strong>{' '}
+                    {site.unit2Address}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Row 2: Phone Numbers & Emails */}
+          {(phoneList.length > 0 || domesticEmail || exportEmail) && (
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-y-3 gap-x-8">
+              {phoneList.length > 0 && (
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <PhoneCall className="w-4 h-4 text-[#b99750] shrink-0" />
+                  <div className="flex flex-wrap items-center gap-x-2">
+                    <strong className="font-semibold text-gray-900">Phone:</strong>
+                    {phoneList.map((num, i) => (
+                      <React.Fragment key={num}>
+                        {i > 0 && <span className="text-gray-400">/</span>}
+                        <a
+                          href={`tel:${num.replace(/[^0-9+]/g, '')}`}
+                          className="hover:text-[#b99750] transition-colors whitespace-nowrap font-medium"
+                        >
+                          {num}
+                        </a>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {(domesticEmail || exportEmail) && (
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Mail className="w-4 h-4 text-[#b99750] shrink-0" />
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    {domesticEmail && (
+                      <div className="flex items-center gap-1.5 whitespace-nowrap">
+                        <strong className="font-semibold text-gray-900">Domestic:</strong>
+                        <a
+                          href={`mailto:${domesticEmail}`}
+                          className="hover:text-[#b99750] transition-colors font-medium"
+                        >
+                          {domesticEmail}
+                        </a>
+                      </div>
+                    )}
+                    {domesticEmail && exportEmailList.length > 0 && (
+                      <span className="text-gray-300 hidden sm:inline">|</span>
+                    )}
+                    {exportEmailList.length > 0 && (
+                      <div className="flex items-center gap-1.5 whitespace-nowrap">
+                        <strong className="font-semibold text-gray-900">Export:</strong>
+                        {exportEmailList.map((mail, i) => (
+                          <React.Fragment key={mail}>
+                            {i > 0 && <span className="text-gray-400">/</span>}
+                            <a
+                              href={`mailto:${mail}`}
+                              className="hover:text-[#b99750] transition-colors font-medium"
+                            >
+                              {mail}
+                            </a>
+                          </React.Fragment>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col xl:flex-row items-center justify-between gap-4 text-xs text-gray-500 text-center xl:text-left">

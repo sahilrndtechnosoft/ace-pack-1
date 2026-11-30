@@ -56,11 +56,49 @@ function MagneticLink({ href, children, className = '' }: { href: string; childr
 function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <motion.div className={className} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .75, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
 }
+function getStatDisplay(value: number, rawSuffix = '') {
+  const cleanSuffix = rawSuffix || '';
+  const alreadyFormatted = /[kmb]/i.test(cleanSuffix);
+
+  if (alreadyFormatted || isNaN(value)) {
+    return {
+      target: value,
+      decimals: value % 1 === 0 ? 0 : 1,
+      suffix: cleanSuffix,
+    };
+  }
+
+  if (value >= 1_000_000) {
+    const num = value / 1_000_000;
+    return {
+      target: num,
+      decimals: num % 1 === 0 ? 0 : 1,
+      suffix: `M${cleanSuffix}`,
+    };
+  }
+
+  if (value >= 1_000) {
+    const num = value / 1_000;
+    return {
+      target: num,
+      decimals: num % 1 === 0 ? 0 : 1,
+      suffix: `K${cleanSuffix}`,
+    };
+  }
+
+  return {
+    target: value,
+    decimals: value % 1 === 0 ? 0 : 1,
+    suffix: cleanSuffix,
+  };
+}
+
 function Count({ value, suffix = '' }: { value: number; suffix?: string }) {
+  const { target, decimals, suffix: statSuffix } = getStatDisplay(value, suffix);
   return (
     <span className="xp-counter-number">
-      <CountUp end={value} duration={2} separator="," enableScrollSpy scrollSpyOnce />
-      <span>{suffix}</span>
+      <CountUp end={target} decimals={decimals} duration={2} separator="," enableScrollSpy scrollSpyOnce />
+      <span>{statSuffix}</span>
     </span>
   );
 }
@@ -265,7 +303,39 @@ export default function HomeExperience({ content = HOME_DEFAULTS, hidden = [] }:
     <ScrollVideoHero hero={content.hero_banner} facts={craft.facts.filter(fact => !/thermal|°C/i.test(`${fact.tag} ${fact.title}`))} />
 
     {/* Plant scale and stats right after the opening video. */}
-    {show('manufacturing') && <section id="manufacturing" className="xp-manufacturing"><div className="xp-pattern" aria-hidden="true" /><div className="xp-manufacturing-top"><span className="xp-eyebrow">{manufacturing.eyebrow}</span><Plus size={30} /></div><Reveal><h2 data-split>{manufacturing.heading}<br /><em>{manufacturing.headingHighlight}</em></h2></Reveal><div className="xp-manufacturing-copy"><p>{manufacturing.body}</p><Link href={manufacturing.link.link}>{manufacturing.link.text} <ArrowUpRight size={19} /></Link></div><div className="xp-stats">{manufacturing.stats.map(stat => <div key={stat.label}><Count value={Number(stat.value) || 0} suffix={stat.suffix} /><p>{stat.label}</p></div>)}</div><p className="xp-recycling-note">{manufacturing.note}</p></section>}
+    {show('manufacturing') && (
+      <section id="manufacturing" className="xp-manufacturing">
+        <div className="xp-pattern" aria-hidden="true" />
+        <div className="xp-manufacturing-top">
+          <span className="xp-eyebrow">{manufacturing.eyebrow}</span>
+          <Plus size={30} />
+        </div>
+        <div className="xp-manufacturing-header">
+          <Reveal>
+            <h2 data-split>
+              {manufacturing.heading}
+              <br />
+              <em>{manufacturing.headingHighlight}</em>
+            </h2>
+          </Reveal>
+          <div className="xp-manufacturing-copy">
+            <p>{manufacturing.body}</p>
+            <Link href={manufacturing.link.link}>
+              {manufacturing.link.text} <ArrowUpRight size={19} />
+            </Link>
+          </div>
+        </div>
+        <div className="xp-stats">
+          {manufacturing.stats.map(stat => (
+            <div key={stat.label}>
+              <Count value={Number(stat.value) || 0} suffix={stat.suffix} />
+              <p>{stat.label}</p>
+            </div>
+          ))}
+        </div>
+        <p className="xp-recycling-note">{manufacturing.note}</p>
+      </section>
+    )}
 
     {show('clients') && <ClientLogosSection content={content.clients} />}
     {/* GSAP Observer Dual-Wrapper Counter-Sliding Collection Section */}
