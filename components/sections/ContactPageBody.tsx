@@ -94,31 +94,23 @@ export async function ContactPageBody({ breadcrumb }: { breadcrumb: { name: stri
                           {email}
                         </a>
                       </h3>
-                      <p className="text-xs text-gray-600 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                        <span className="whitespace-nowrap">
+                      <div className="text-xs text-gray-600 space-y-1">
+                        <p className="whitespace-nowrap">
                           Domestic:{' '}
                           <a href={`mailto:${email}`} className="hover:text-[#a8812f] transition-colors underline-offset-2 hover:underline">
                             {email}
                           </a>
-                        </span>
-                        {d.exportEmail && (
-                          <>
-                            <span className="text-gray-300 mx-0.5">|</span>
-                            <span>Export:</span>
-                            {d.exportEmail.split('/').map((em: string, i: number, arr: string[]) => {
-                              const clean = em.trim();
-                              return (
-                                <React.Fragment key={clean}>
-                                  <a href={`mailto:${clean}`} className="hover:text-[#a8812f] transition-colors underline-offset-2 hover:underline whitespace-nowrap">
-                                    {clean}
-                                  </a>
-                                  {i < arr.length - 1 && <span className="text-gray-300">/</span>}
-                                </React.Fragment>
-                              );
-                            })}
-                          </>
-                        )}
-                      </p>
+                        </p>
+                        {d.exportEmail &&
+                          d.exportEmail.split('/').map((em: string) => em.trim()).filter(Boolean).map((clean: string) => (
+                            <p key={clean} className="whitespace-nowrap">
+                              Export:{' '}
+                              <a href={`mailto:${clean}`} className="hover:text-[#a8812f] transition-colors underline-offset-2 hover:underline">
+                                {clean}
+                              </a>
+                            </p>
+                          ))}
+                      </div>
                     </div>
                   </div>
 
