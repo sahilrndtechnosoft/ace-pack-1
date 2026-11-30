@@ -1,9 +1,9 @@
-// About Us page (/about and /aboutus).
+// About Us page (/about-us; /about and /aboutus redirect here).
 import { aboutHero, aboutStats, milestones, mdDesk, values, leadership } from '@/lib/data/about';
 
 export const aboutPage = {
   title: 'About Us',
-  path: '/about',
+  path: '/about-us',
   sections: {
     hero: { label: 'Hero Banner', description: 'Page headline, intro text and main photo.', content: aboutHero },
     stats: { label: 'Key Numbers', description: 'Animated counters under the hero.', content: { stats: aboutStats } },
@@ -39,7 +39,7 @@ export const aboutPage = {
         eyebrow: 'Product catalog',
         heading: 'Let’s make',
         headingHighlight: 'something good.',
-        button: { text: 'Discuss your requirements', link: '/contact' },
+        button: { text: 'Discuss your requirements', link: '/contact-us' },
         note: 'Daman, India · sales@acepack.co.in · +91 99250 15906',
       },
     },

@@ -4,13 +4,19 @@ import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { cmsMetadata, getCustomPage } from '@/lib/db/content';
+import { CategoryDetailPage, categoryMetadata, findCategory } from '@/components/categories/CategoryDetailPage';
 
-// Renders pages created in the admin (Website Pages → Create New Page). Built-in routes such as
-// /about are separate folders and always take precedence over this catch-all.
+// Serves product categories (/hinge-cups) and pages created in the admin (Website Pages → Create
+// New Page); a category wins over a custom page with the same slug. Built-in routes such as
+// /about-us are separate folders and always take precedence over this catch-all.
+export const dynamic = 'force-dynamic';
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const category = await findCategory(slug);
+  if (category) return categoryMetadata(category);
   const page = await getCustomPage(slug);
   if (!page) return {};
   return cmsMetadata(slug, { title: `${page.seo.title} | Ace Packaging` });
@@ -18,6 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CustomCmsPage({ params }: Props) {
   const { slug } = await params;
+  const category = await findCategory(slug);
+  if (category) return <CategoryDetailPage category={category} />;
   const page = await getCustomPage(slug);
   if (!page) notFound();
 

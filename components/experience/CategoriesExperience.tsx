@@ -86,7 +86,7 @@ export default function CategoriesExperience({
   initialCategories,
   content = CATEGORIES_DEFAULTS,
   hidden = [],
-  basePath = '/categories',
+  basePath = '',
 }: {
   initialCategories?: ProductCategory[];
   content?: CmsPageContent<'categories'>;

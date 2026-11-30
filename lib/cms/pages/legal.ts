@@ -58,7 +58,7 @@ export const privacyPage = {
   "contactEmail": "acepack2011@gmail.com",
   "contactLink": {
     "text": "Contact Page",
-    "link": "/contact"
+    "link": "/contact-us"
   }
 } },
   },
@@ -113,7 +113,7 @@ export const termsPage = {
   "contactEmail": "sales@acepack.co.in",
   "contactLink": {
     "text": "Contact Factory",
-    "link": "/contact"
+    "link": "/contact-us"
   }
 } },
   },

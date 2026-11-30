@@ -13,6 +13,8 @@ const ABOUT_DEFAULTS = Object.fromEntries(
 ) as CmsPageContent<'about'>;
 import { buildTextReveals, refreshOnSettle } from './experience-motion';
 import { buildAboutMotion } from './about-motion';
+import { ContactText } from '@/components/ui/ContactText';
+import { getStatDisplay } from '@/lib/data/stat-display';
 import { InquiryModal } from '@/components/ui/InquiryModal';
 import './about.css';
 
@@ -22,6 +24,12 @@ gsap.registerPlugin(ScrollTrigger);
 // commas to match the home page (1,500,000+), not the Indian lakh format.
 function Count({ value, suffix = '' }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLElement>(null);
+  // Same K/M shortening as the home page counters.
+  const { target, decimals, suffix: statSuffix } = getStatDisplay(value, suffix);
+  const format = useCallback(
+    (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + statSuffix,
+    [decimals, statSuffix]
+  );
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -29,14 +37,14 @@ function Count({ value, suffix = '' }: { value: number; suffix?: string }) {
     const ctx = gsap.context(() => {
       const counter = { value: 0 };
       gsap.to(counter, {
-        value, duration: 1.6, ease: 'power2.out',
+        value: target, duration: 1.6, ease: 'power2.out',
         scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-        onUpdate: () => { el.textContent = Math.round(counter.value).toLocaleString('en-US') + suffix; },
+        onUpdate: () => { el.textContent = format(counter.value); },
       });
     });
     return () => ctx.revert();
-  }, [value, suffix]);
-  return <b ref={ref}>{value.toLocaleString('en-US')}{suffix}</b>;
+  }, [target, format]);
+  return <b ref={ref}>{format(target)}</b>;
 }
 
 export default function AboutExperience({ content = ABOUT_DEFAULTS, hidden = [] }: { content?: CmsPageContent<'about'>; hidden?: string[] } = {}) {
@@ -218,11 +226,15 @@ export default function AboutExperience({ content = ABOUT_DEFAULTS, hidden = [] 
           <span className="xp-eyebrow">{closing.eyebrow}</span>
           <h2 data-split>{closing.heading} <em>{closing.headingHighlight}</em></h2>
           <button type="button" onClick={() => setInquiryOpen(true)} className="xp-button cursor-pointer">{closing.button.text} <ArrowRight size={18} /></button>
-          <span className="xa-closing-note">{closing.note}</span>
+          <span className="xa-closing-note">
+            <ContactText linkClassName="hover:text-[var(--ace-orange)] transition-colors underline-offset-2 underline">
+              {closing.note}
+            </ContactText>
+          </span>
         </div>
       </section>
       )}
-      <InquiryModal isOpen={inquiryOpen} onClose={closeInquiry} title={closing.button.text} sourcePage="/about" />
+      <InquiryModal isOpen={inquiryOpen} onClose={closeInquiry} title={closing.button.text} sourcePage="/about-us" />
     </div>
   );
 }

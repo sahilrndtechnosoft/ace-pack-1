@@ -484,7 +484,7 @@ export default function AdminProductsPage() {
 
                         {/* Live Page Preview */}
                         <Link
-                          href={`/categories/${p.category_slug}/${p.product_slug}`}
+                          href={`/${p.category_slug}/${p.product_slug}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#1E2633] transition-colors"
@@ -714,7 +714,7 @@ export default function AdminProductsPage() {
 
               <div className="flex items-center gap-2">
                 <Link
-                  href={`/categories/${viewingProduct.category_slug}/${viewingProduct.product_slug}`}
+                  href={`/${viewingProduct.category_slug}/${viewingProduct.product_slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#141A24] hover:bg-[#1E2633] text-gray-300 text-xs font-bold border border-[#222C3D] transition-colors"

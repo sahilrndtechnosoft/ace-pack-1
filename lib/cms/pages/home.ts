@@ -115,7 +115,7 @@ export const homeExport = {
   routesText:
     'Regular FCL and LCL container consignments to the UAE, Saudi Arabia, Oman, UK, Germany, France, Australia, Canada, and the United States.',
   regions: ['Middle East (GCC)', 'United Kingdom & EU', 'Australia & NZ', 'North America'],
-  button: { text: 'Plan Your Export Shipment', link: '/contact' },
+  button: { text: 'Plan Your Export Shipment', link: '/contact-us' },
 };
 
 export const homeFaq = {
@@ -138,7 +138,7 @@ export const homeClosingCta = {
   heading: 'Ready to Upgrade Your Food Delivery Packaging?',
   description:
     'Tell us about your containers, volumes and delivery locations, and our team will get back to you within 24 hours.',
-  primaryButton: { text: 'Contact Us', link: '/contact' },
+  primaryButton: { text: 'Contact Us', link: '/contact-us' },
   catalogueButtonText: 'Download Product Catalogue',
   highlights: ['Response Within 24 Hours', 'ISO 9001:2015 Certified Facility'],
   footerLine: 'Daman, India · sales@acepack.co.in · +91 99250 15906',

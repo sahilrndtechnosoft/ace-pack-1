@@ -17,7 +17,7 @@ export const dynamicParams = true;
 
 interface SpecificProductPageProps {
   params: Promise<{
-    category_slug: string;
+    slug: string;
     product_slug: string;
   }>;
 }
@@ -25,13 +25,13 @@ interface SpecificProductPageProps {
 export async function generateStaticParams() {
   const paths = getAllProductPaths();
   return paths.map((item) => ({
-    category_slug: item.category_slug,
+    slug: item.category_slug,
     product_slug: item.product_slug,
   }));
 }
 
 export async function generateMetadata({ params }: SpecificProductPageProps): Promise<Metadata> {
-  const { category_slug, product_slug } = await params;
+  const { slug: category_slug, product_slug } = await params;
   const result = (await getCmsProductBySlugs(category_slug, product_slug)) || getProductBySlugs(category_slug, product_slug);
   if (!result) return { title: 'Product Not Found | Ace Packaging' };
 
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: SpecificProductPageProps): Pr
 }
 
 export default async function SpecificProductPage({ params }: SpecificProductPageProps) {
-  const { category_slug, product_slug } = await params;
+  const { slug: category_slug, product_slug } = await params;
   const result = (await getCmsProductBySlugs(category_slug, product_slug)) || getProductBySlugs(category_slug, product_slug);
 
   if (!result) {
@@ -62,8 +62,8 @@ export default async function SpecificProductPage({ params }: SpecificProductPag
         bgImage={foodBannerFor(category.slug)}
         breadcrumbs={[
           { name: 'Categories', href: '/categories' },
-          { name: category.name, href: `/categories/${category.slug}` },
-          { name: product.name, href: `/categories/${category.slug}/${product.product_slug}` },
+          { name: category.name, href: `/${category.slug}` },
+          { name: product.name, href: `/${category.slug}/${product.product_slug}` },
         ]}
       />
 
@@ -72,7 +72,7 @@ export default async function SpecificProductPage({ params }: SpecificProductPag
           {/* Back to category */}
           <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-2">
             <Link
-              href={`/categories/${category.slug}`}
+              href={`/${category.slug}`}
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#b99750] hover:text-[var(--ace-ink)] transition-colors group"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
@@ -97,7 +97,7 @@ export default async function SpecificProductPage({ params }: SpecificProductPag
                   </p>
                 </div>
                 <Link
-                  href={`/categories/${category.slug}`}
+                  href={`/${category.slug}`}
                   className="text-xs font-bold text-[#b99750] hover:underline flex items-center gap-1 self-start sm:self-auto"
                 >
                   <span>View All {category.products.length} Models</span>

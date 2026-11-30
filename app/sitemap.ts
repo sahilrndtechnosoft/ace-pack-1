@@ -13,8 +13,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 1. Static main pages
   const staticRoutes: MetadataRoute.Sitemap = [
     '',
-    '/aboutus',
-    '/contactus',
+    '/about-us',
+    '/contact-us',
     '/capabilities',
     '/blogs',
     '/plastic-food-containers',

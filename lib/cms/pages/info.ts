@@ -27,7 +27,7 @@ export const faqPage = {
       content: {
         heading: 'Have Additional Questions?',
         description: 'Our sales & packaging engineers are standing by to assist your food brand.',
-        button: { text: 'Contact Our Technical Team', link: '/contact' },
+        button: { text: 'Contact Our Technical Team', link: '/contact-us' },
       },
     },
   },
@@ -67,7 +67,7 @@ export const galleryPage = {
         eyebrow: 'Custom Branding & Specifications',
         heading: 'Want these in your own branding?',
         description: 'Full technical specifications are available for every model in the range. Talk to our team about custom branding.',
-        primaryButton: { text: 'Contact Sales', link: '/contact' },
+        primaryButton: { text: 'Contact Sales', link: '/contact-us' },
         secondaryButton: { text: 'All Categories', link: '/categories' },
       },
     },

@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
+import type { RowDataPacket } from 'mysql2';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedAdmin } from '@/lib/auth';
 import { getDbPool, initDb, logActivity } from '@/lib/db';
 import { customPageDef, isBuiltInSlug } from '@/lib/cms/pages/custom';
+
+// Categories are served at /<slug> too (app/[slug]/page.tsx), so a custom page there would be hidden.
+async function isCategorySlug(slug: string): Promise<boolean> {
+  const [rows] = await getDbPool().query<RowDataPacket[]>('SELECT 1 FROM categories WHERE slug = ? LIMIT 1', [slug]);
+  return rows.length > 0;
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -49,6 +56,9 @@ export async function POST(request: NextRequest) {
     }
     if (isBuiltInSlug(cleanSlug)) {
       return NextResponse.json({ error: `/${cleanSlug} is already a built-in website page. Choose another URL.` }, { status: 409 });
+    }
+    if (await isCategorySlug(cleanSlug)) {
+      return NextResponse.json({ error: `/${cleanSlug} is already a product category URL. Choose another URL.` }, { status: 409 });
     }
     const id = 'page_' + cleanSlug;
 
@@ -128,6 +138,9 @@ export async function PUT(request: NextRequest) {
     }
     if (newSlug !== oldSlug && isBuiltInSlug(newSlug)) {
       return NextResponse.json({ error: `/${newSlug} is already a built-in website page. Choose another URL.` }, { status: 409 });
+    }
+    if (newSlug !== oldSlug && (await isCategorySlug(newSlug))) {
+      return NextResponse.json({ error: `/${newSlug} is already a product category URL. Choose another URL.` }, { status: 409 });
     }
 
     await db.query(

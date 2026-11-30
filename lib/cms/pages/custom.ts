@@ -4,8 +4,8 @@ import { bannerSection, DEFAULT_BANNER_IMAGE } from './shared';
 
 // URL paths already owned by the website's code; custom pages can never use (or delete) these.
 export const BUILT_IN_SLUGS = [
-  'home', 'admin', 'api', 'uploads', 'about', 'aboutus', 'blog', 'blogs', 'capabilities', 'categories',
-  'contact', 'contactus', 'customization', 'downloads', 'events', 'exhibitions', 'faq', 'gallery',
+  'home', 'admin', 'api', 'uploads', 'about', 'about-us', 'aboutus', 'blog', 'blogs', 'capabilities', 'categories',
+  'contact', 'contact-us', 'contactus', 'customization', 'downloads', 'events', 'exhibitions', 'faq', 'gallery',
   'industries', 'oem', 'plastic-food-containers', 'privacy', 'process', 'products', 'quality', 'terms',
   'tools', 'blog-old', 'robots.txt', 'sitemap.xml', 'favicon.ico',
 ];

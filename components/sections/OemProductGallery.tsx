@@ -12,6 +12,8 @@ import { OEM_GALLERY_ITEMS } from '@/lib/cms/pages/oem';
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger, Flip);
 
+const AUTO_SCROLL_MS = 4000;
+
 export interface OemGalleryItem {
   id: string | number;
   title: string;
@@ -161,6 +163,30 @@ export function OemProductGallery({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeModalIdx, total]);
 
+  // Auto-scroll: advance one card at a time while the carousel is on screen. Hover, keyboard
+  // focus, an open lightbox, a hidden tab or reduced-motion settings pause it.
+  const [isPaused, setIsPaused] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const stepRef = useRef(step);
+  useEffect(() => {
+    stepRef.current = step;
+  }, [step]);
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), { threshold: 0.3 });
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!isInView || isPaused || isModalOpen || total < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) stepRef.current(true);
+    }, AUTO_SCROLL_MS);
+    return () => clearInterval(timer);
+  }, [isInView, isPaused, isModalOpen, total]);
+
   const activeItem = activeModalIdx !== null ? galleryItems[activeModalIdx] : null;
   const pad = (n: number) => String(n).padStart(2, '0');
   const navButton =
@@ -266,6 +292,12 @@ export function OemProductGallery({
             ref={rowRef}
             className="oem-row"
             style={{ ['--per-view' as string]: visible }}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onFocus={() => setIsPaused(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsPaused(false);
+            }}
             onPointerDown={(e) => (swipeStart.current = e.pointerType === 'mouse' ? null : e.clientX)}
             onPointerUp={(e) => {
               const from = swipeStart.current;
@@ -360,7 +392,7 @@ export function OemProductGallery({
 
               <div className="mt-8 md:mt-auto md:pt-8">
                 <Link
-                  href="/contact"
+                  href="/contact-us"
                   className="inline-flex w-full items-center justify-center rounded-full bg-[#cfa144] hover:bg-[#b88c32] py-3.5 text-xs font-bold uppercase tracking-wider text-[#14171A] transition-colors"
                 >
                   Request a Quote

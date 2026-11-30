@@ -1,10 +1,10 @@
-// Contact (/contact and /contactus), Download Center (/downloads) and Blog listing (/blogs, /blog).
+// Contact (/contact-us; /contact and /contactus redirect here), Download Center (/downloads) and Blog listing (/blogs, /blog).
 // Phone, email and WhatsApp come from Site-wide Settings so they stay the same everywhere.
 import { bannerSection, DEFAULT_BANNER_IMAGE } from './shared';
 
 export const contactPage = {
   title: 'Contact Us',
-  path: '/contact',
+  path: '/contact-us',
   sections: {
     banner: bannerSection({
       badge: 'Get in touch with Ace Packaging',

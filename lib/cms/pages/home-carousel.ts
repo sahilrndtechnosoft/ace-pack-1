@@ -221,7 +221,7 @@ export const homeProductCarousel = {
   polymerLabel: 'Polymer Grade:',
   polymerValue: '100% Prime Virgin PP 05 (ISO 9001:2015 Certified)',
   catalogueButtonText: 'Explore catalogue',
-  sampleButton: { text: 'Request Sample', link: '/contact' },
+  sampleButton: { text: 'Request Sample', link: '/contact-us' },
   products: CAROUSEL_ITEMS.map((item) => ({ ...item, gallery: item.gallery ?? [] })),
 };
 

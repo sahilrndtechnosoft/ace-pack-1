@@ -1,5 +1,6 @@
 'use client';
 
+import { getStatDisplay } from '@/lib/data/stat-display';
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -56,43 +57,6 @@ function MagneticLink({ href, children, className = '' }: { href: string; childr
 function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <motion.div className={className} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .75, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
 }
-function getStatDisplay(value: number, rawSuffix = '') {
-  const cleanSuffix = rawSuffix || '';
-  const alreadyFormatted = /[kmb]/i.test(cleanSuffix);
-
-  if (alreadyFormatted || isNaN(value)) {
-    return {
-      target: value,
-      decimals: value % 1 === 0 ? 0 : 1,
-      suffix: cleanSuffix,
-    };
-  }
-
-  if (value >= 1_000_000) {
-    const num = value / 1_000_000;
-    return {
-      target: num,
-      decimals: num % 1 === 0 ? 0 : 1,
-      suffix: `M${cleanSuffix}`,
-    };
-  }
-
-  if (value >= 1_000) {
-    const num = value / 1_000;
-    return {
-      target: num,
-      decimals: num % 1 === 0 ? 0 : 1,
-      suffix: `K${cleanSuffix}`,
-    };
-  }
-
-  return {
-    target: value,
-    decimals: value % 1 === 0 ? 0 : 1,
-    suffix: cleanSuffix,
-  };
-}
-
 function Count({ value, suffix = '' }: { value: number; suffix?: string }) {
   const { target, decimals, suffix: statSuffix } = getStatDisplay(value, suffix);
   return (

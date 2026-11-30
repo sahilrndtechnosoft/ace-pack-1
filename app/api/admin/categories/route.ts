@@ -125,7 +125,7 @@ export async function POST(request: NextRequest) {
     try {
       revalidatePath('/', 'layout');
       revalidatePath('/categories');
-      revalidatePath(`/categories/${cleanSlug}`);
+      revalidatePath(`/${cleanSlug}`);
       revalidatePath('/products');
     } catch {}
 
@@ -221,7 +221,7 @@ export async function PUT(request: NextRequest) {
     try {
       revalidatePath('/', 'layout');
       revalidatePath('/categories');
-      revalidatePath(`/categories/${currentCat.slug}`);
+      revalidatePath(`/${currentCat.slug}`);
       revalidatePath('/products');
     } catch {}
 
@@ -272,7 +272,7 @@ export async function DELETE(request: NextRequest) {
     try {
       revalidatePath('/', 'layout');
       revalidatePath('/categories');
-      revalidatePath(`/categories/${cat.slug}`);
+      revalidatePath(`/${cat.slug}`);
       revalidatePath('/products');
     } catch {}
 

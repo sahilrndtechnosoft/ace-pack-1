@@ -1,9 +1,8 @@
 import React from 'react';
 import { canonicalCategoryUrl } from '@/lib/data/live-routing';
-import { getCategoryBySlug, getAllCategorySlugs, productCategories } from '@/lib/data/products';
+import { getCategoryBySlug, type ProductCategory } from '@/lib/data/products';
 import { getCmsCategoryBySlug, getCmsCategories, getSiteText } from '@/lib/db/content';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { foodBannerFor } from '@/lib/data/food-banners';
@@ -11,25 +10,12 @@ import { Reveal } from '@/components/ui/Reveal';
 import { ArrowLeft, ArrowRight, HelpCircle, Box, ShieldCheck, Ruler, Layers } from 'lucide-react';
 import { CategoryProductGrid } from '@/components/categories/CategoryProductGrid';
 
-export const dynamic = 'force-dynamic';
-export const dynamicParams = true;
-
-interface CategoryDetailPageProps {
-  params: Promise<{
-    category_slug: string;
-  }>;
+/** Category detail page, served at /<category-slug> by app/[slug]/page.tsx. */
+export async function findCategory(slug: string): Promise<ProductCategory | undefined> {
+  return (await getCmsCategoryBySlug(slug)) || getCategoryBySlug(slug);
 }
 
-export async function generateStaticParams() {
-  const slugs = getAllCategorySlugs();
-  return slugs.map((category_slug) => ({ category_slug }));
-}
-
-export async function generateMetadata({ params }: CategoryDetailPageProps): Promise<Metadata> {
-  const { category_slug } = await params;
-  const category = (await getCmsCategoryBySlug(category_slug)) || getCategoryBySlug(category_slug);
-  if (!category) return { title: 'Category Not Found | Ace Packaging' };
-
+export function categoryMetadata(category: ProductCategory): Metadata {
   return {
     title: `${category.name} (${category.subtitleName}) | Ace Packaging Food Packaging`,
     description: category.description,
@@ -38,15 +24,9 @@ export async function generateMetadata({ params }: CategoryDetailPageProps): Pro
   };
 }
 
-export default async function CategoryDetailPage({ params }: CategoryDetailPageProps) {
+export async function CategoryDetailPage({ category }: { category: ProductCategory }) {
   const L = (await getSiteText()).labels;
-  const { category_slug } = await params;
-  const category = (await getCmsCategoryBySlug(category_slug)) || getCategoryBySlug(category_slug);
-
-  if (!category) {
-    notFound();
-  }
-
+  const category_slug = category.slug;
   const allCategories = await getCmsCategories();
   const otherCategories = allCategories.filter((c) => c.slug !== category_slug).slice(0, 3);
 
@@ -59,7 +39,7 @@ export default async function CategoryDetailPage({ params }: CategoryDetailPageP
         bgImage={foodBannerFor(category.slug)}
         breadcrumbs={[
           { name: 'Categories', href: '/categories' },
-          { name: category.name, href: `/categories/${category.slug}` },
+          { name: category.name, href: `/${category.slug}` },
         ]}
       />
 
@@ -114,7 +94,7 @@ export default async function CategoryDetailPage({ params }: CategoryDetailPageP
               {otherCategories.map((other, idx) => (
                 <Reveal key={other.id} type="fade-up" delay={idx * 0.08}>
                   <Link
-                    href={`/categories/${other.slug}`}
+                    href={`/${other.slug}`}
                     className="bg-white border border-[#E6DBC6] hover:border-[#b99750] rounded-2xl p-5 flex items-center gap-4 transition-all hover:shadow-lg group text-left h-full"
                   >
                     <div className="w-16 h-16 rounded-xl bg-[#FAF8F4] overflow-hidden flex items-center justify-center shrink-0 border border-[#E6DBC6]">

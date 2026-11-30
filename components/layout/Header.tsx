@@ -290,7 +290,7 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
           type: 'category',
           title: cat.name,
           subtitle: `${cat.products.length} models • Series`,
-          href: `/categories/${cat.slug}`,
+          href: `/${cat.slug}`,
           image: cat.heroImage,
         });
       }
@@ -309,7 +309,7 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
             type: 'product',
             title: prod.name,
             subtitle: `${prod.capacity} • ${cat.name}`,
-            href: `/categories/${cat.slug}/${prod.product_slug}`,
+            href: `/${cat.slug}/${prod.product_slug}`,
             image: prod.image,
           });
         }
@@ -358,7 +358,7 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
 
         {/* Desktop Navigation Links (Enabled for lg: >= 1024px) */}
         <nav className="hidden lg:flex items-center justify-center mx-auto px-2 xl:px-4 gap-3 lg:gap-3.5 xl:gap-5 2xl:gap-7 text-[12.5px] lg:text-[13px] xl:text-[14px] 2xl:text-[15px] font-semibold tracking-[-0.01em] whitespace-nowrap text-[var(--ace-ink)] shrink-0">
-          <Link href="/about" className={navLink('/about')} aria-current={isActive('/about') ? 'page' : undefined}>
+          <Link href="/about-us" className={navLink('/about-us')} aria-current={isActive('/about-us') ? 'page' : undefined}>
             {menu.aboutLabel}
           </Link>
 
@@ -433,7 +433,7 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
                         <div className="columns-4 xl:columns-5 gap-6 xl:gap-7">
                           {categories.map((category) => {
                             const extraModels = category.products.length - MEGA_MENU_MODELS_PER_CATEGORY;
-                            const categoryHref = `/categories/${category.slug}`;
+                            const categoryHref = `/${category.slug}`;
                             return (
                               <div key={category.id} className="inline-block w-full break-inside-avoid mb-4">
                                 <Link
@@ -492,7 +492,7 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
                         <span className="truncate">All containers are manufactured from 100% virgin PP 05 food grade plastic.</span>
                       </span>
                       <Link
-                        href="/contact"
+                        href="/contact-us"
                         onClick={() => setMegaMenuOpen(false)}
                         className="inline-flex items-center gap-1 text-[var(--brand-gold)] hover:text-[var(--ace-ink)] transition-colors shrink-0"
                       >
@@ -643,7 +643,7 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
           {/* Action Button (Desktop) */}
           <div className="hidden lg:flex shrink-0 items-center gap-2 lg:gap-2.5 xl:gap-3">
             <a
-              href={`tel:${topbarPhone.replace(/\s+/g, '')}`}
+              href={`tel:${topbarPhone.replace(/[^0-9+]/g, '')}`}
               className="hidden 2xl:flex items-center gap-1.5 text-xs font-bold text-[var(--ace-ink)] hover:text-[var(--ace-orange)] transition-colors"
             >
               <PhoneCall className="w-3.5 h-3.5 text-[var(--ace-orange)]" />
@@ -884,7 +884,7 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
                                 {FEATURED_MOBILE_CATEGORIES.map((item) => (
                                   <Link
                                     key={item.slug}
-                                    href={`/categories/${item.slug}`}
+                                    href={`/${item.slug}`}
                                     onClick={() => setMobileMenuOpen(false)}
                                     className="p-2 rounded-xl bg-[#FAF8F4] hover:bg-white border border-[var(--ace-line)] hover:border-[var(--ace-orange)]/60 text-left transition-all group flex items-center gap-2"
                                   >
@@ -926,7 +926,7 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
                                   {sortedAllCategories.map((cat) => (
                                     <Link
                                       key={cat.id}
-                                      href={`/categories/${cat.slug}`}
+                                      href={`/${cat.slug}`}
                                       onClick={() => setMobileMenuOpen(false)}
                                       className="py-1.5 px-2 rounded-lg bg-white hover:bg-[#FAF8F4] border border-[var(--ace-line)] text-left flex items-center justify-between text-[11px] font-semibold text-[var(--ace-ink)] hover:text-[var(--ace-orange)] transition-colors group"
                                     >
@@ -957,10 +957,10 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
                 </Link>
 
                 <Link
-                  href="/about"
+                  href="/about-us"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={mobileLink('/about')}
-                  aria-current={isActive('/about') ? 'page' : undefined}
+                  className={mobileLink('/about-us')}
+                  aria-current={isActive('/about-us') ? 'page' : undefined}
                 >
                   <span>{menu.aboutLabel}</span>
                   <ChevronRight className="w-3.5 h-3.5 opacity-60" />
@@ -1002,10 +1002,10 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
                 </Link>
 
                 <Link
-                  href="/contact"
+                  href="/contact-us"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={mobileLink('/contact')}
-                  aria-current={isActive('/contact') ? 'page' : undefined}
+                  className={mobileLink('/contact-us')}
+                  aria-current={isActive('/contact-us') ? 'page' : undefined}
                 >
                   <span>{menu.mobileContactLabel}</span>
                   <ChevronRight className="w-3.5 h-3.5 opacity-60" />
@@ -1064,7 +1064,7 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
               {/* Direct Call & CTA */}
               <div className="pt-3 border-t border-[var(--ace-line)] flex flex-col gap-2.5">
                 <a
-                  href={`tel:${topbarPhone.replace(/\s+/g, '')}`}
+                  href={`tel:${topbarPhone.replace(/[^0-9+]/g, '')}`}
                   className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-white border border-[var(--ace-line)] font-bold text-xs text-[var(--ace-ink)] hover:text-[var(--ace-orange)]"
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-[var(--ace-orange)]" />
@@ -1072,7 +1072,7 @@ export const Header: React.FC<HeaderProps> = ({ initialSettings, initialCategori
                 </a>
 
                 <Link
-                  href="/contact"
+                  href="/contact-us"
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full bg-[var(--ace-orange)] hover:bg-[var(--ace-ink)] hover:text-[var(--ace-paper)] text-white text-xs font-bold py-3 rounded-full text-center uppercase tracking-wider shadow-xs"
                 >

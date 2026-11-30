@@ -82,12 +82,45 @@ export const FaqSection: React.FC<{ content?: typeof homeFaq }> = ({ content: c 
             {/* Direct Phone & Email Bar */}
             <div className="mt-8 p-5 bg-white rounded-2xl border border-[#E6DBC6] flex flex-wrap items-center justify-between gap-4 text-xs shadow-sm">
               <div className="flex items-center gap-2 text-gray-700">
-                <PhoneCall className="w-4 h-4 text-[#b99750]" />
-                <span>Hotline: <strong>{c.phoneLine}</strong></span>
+                <PhoneCall className="w-4 h-4 text-[#b99750] shrink-0" />
+                <span>
+                  Hotline:{' '}
+                  {c.phoneLine.split('/').map((num: string, i: number, arr: string[]) => {
+                    const clean = num.trim();
+                    const dial = clean.replace(/[^0-9+]/g, '');
+                    return (
+                      <React.Fragment key={clean}>
+                        <a
+                          href={`tel:${dial}`}
+                          className="font-bold text-[#1A1D20] hover:text-[#b99750] transition-colors whitespace-nowrap"
+                        >
+                          {clean}
+                        </a>
+                        {i < arr.length - 1 && <span className="text-gray-400 mx-1">/</span>}
+                      </React.Fragment>
+                    );
+                  })}
+                </span>
               </div>
               <div className="flex items-center gap-2 text-gray-700">
-                <Mail className="w-4 h-4 text-[#b99750]" />
-                <span>Sales Email: <strong>{c.salesEmail}</strong></span>
+                <Mail className="w-4 h-4 text-[#b99750] shrink-0" />
+                <span>
+                  Sales Email:{' '}
+                  {c.salesEmail.split('/').map((em: string, i: number, arr: string[]) => {
+                    const cleanEmail = em.trim();
+                    return (
+                      <React.Fragment key={cleanEmail}>
+                        <a
+                          href={`mailto:${cleanEmail}`}
+                          className="font-bold text-[#1A1D20] hover:text-[#b99750] transition-colors whitespace-nowrap"
+                        >
+                          {cleanEmail}
+                        </a>
+                        {i < arr.length - 1 && <span className="text-gray-400 mx-1">/</span>}
+                      </React.Fragment>
+                    );
+                  })}
+                </span>
               </div>
             </div>
 

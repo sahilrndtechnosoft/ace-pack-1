@@ -117,7 +117,7 @@ const SITE = 'https://www.acepack.co.in';
 /** Canonical URL for a local category: its live /plastic-food-containers/... page when one exists. */
 export function canonicalCategoryUrl(localCategory: string): string {
   const live = LIVE_CATEGORIES.find((c) => c.local_category === localCategory || c.extra_local_categories?.includes(localCategory));
-  return live ? `${SITE}/plastic-food-containers/${live.slug}` : `${SITE}/categories/${localCategory}`;
+  return live ? `${SITE}/plastic-food-containers/${live.slug}` : `${SITE}/${localCategory}`;
 }
 
 /** Canonical URL for a local product: its live product page when one exists. */
@@ -127,7 +127,7 @@ export function canonicalProductUrl(localCategory: string, localProduct: string)
   // Live and local slugs can be identical (Elite), so check the mapping rather than comparing slugs.
   return live && LIVE_PRODUCTS_MAP[liveSlug]
     ? `${SITE}/plastic-food-containers/${live.slug}/${liveSlug}`
-    : `${SITE}/categories/${localCategory}/${localProduct}`;
+    : `${SITE}/${localCategory}/${localProduct}`;
 }
 
 /** Use the live page's title, description and canonical (SEO continuity); anything else stays. */

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Container } from '../ui/Container';
 import { PackageCheck, FileDown, CheckCircle2, ArrowRight } from 'lucide-react';
 import { CatalogueDownloadModal } from '../ui/CatalogueDownloadModal';
+import { ContactText } from '../ui/ContactText';
 
 export const PreFooterCTA: React.FC<{ content?: typeof homeClosingCta }> = ({ content: c = homeClosingCta }) => {
   const [catalogueOpen, setCatalogueOpen] = useState(false);
@@ -62,7 +63,9 @@ export const PreFooterCTA: React.FC<{ content?: typeof homeClosingCta }> = ({ co
           </div>
 
           <div className="mt-8 text-center text-xs sm:text-sm text-gray-500 font-medium tracking-wide">
-            {c.footerLine}
+            <ContactText linkClassName="hover:text-[#b99750] transition-colors underline-offset-2 hover:underline">
+              {c.footerLine}
+            </ContactText>
           </div>
         </Container>
       </section>

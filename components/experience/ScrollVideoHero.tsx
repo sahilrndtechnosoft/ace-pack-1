@@ -148,7 +148,7 @@ export function ScrollVideoHero({ hero, facts }: ScrollVideoHeroProps) {
                 <Link href={hero.primaryButton.link} className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-gold)] hover:bg-[#a6843e] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white transition-colors">
                   {hero.primaryButton.text} <ArrowUpRight className="w-4 h-4" />
                 </Link>
-                <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/60 hover:bg-white hover:text-[var(--ace-ink)] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors">
+                <Link href="/contact-us" className="inline-flex items-center gap-2 rounded-full border border-white/60 hover:bg-white hover:text-[var(--ace-ink)] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors">
                   Request a Quote
                 </Link>
               </div>

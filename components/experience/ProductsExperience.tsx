@@ -47,7 +47,7 @@ export default function ProductsExperience({
       ...product,
       line: category.name,
       lineSlug: category.slug,
-      href: `/categories/${category.slug}/${product.product_slug}`,
+      href: `/${category.slug}/${product.product_slug}`,
       index: c * 100 + p,
     }))
   ), [categories]);
@@ -278,7 +278,7 @@ export default function ProductsExperience({
           <h2 data-split>{ctaSec.heading}</h2>
           {ctaSec.lead && <p className="text-xs text-gray-400 mt-2 max-w-xl mx-auto">{ctaSec.lead}</p>}
           <div className="xpr-closing-actions">
-            <Link href={ctaSec.button_link || '/contact'} className="xp-button">
+            <Link href={ctaSec.button_link || '/contact-us'} className="xp-button">
               {ctaSec.button_text || 'Discuss your requirements'} <ArrowRight size={18} />
             </Link>
             <Link href={ctaSec.secondary_button_link} className="xp-button xp-button--ghost">{ctaSec.secondary_button_text} <FileDown size={18} /></Link>

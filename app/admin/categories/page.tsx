@@ -341,7 +341,7 @@ export default function AdminCategoriesPage() {
 
                     {/* Slug */}
                     <td className="py-3.5 px-4 font-mono text-[11px] text-gray-400">
-                      <code>/categories/{cat.slug}</code>
+                      <code>/{cat.slug}</code>
                     </td>
 
                     {/* Products Count */}
@@ -389,7 +389,7 @@ export default function AdminCategoriesPage() {
 
                         {/* Live Page Preview */}
                         <Link
-                          href={`/categories/${cat.slug}`}
+                          href={`/${cat.slug}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#1E2633] transition-colors"
@@ -457,7 +457,7 @@ export default function AdminCategoriesPage() {
                 </div>
                 <div>
                   <h3 className="font-extrabold text-white text-lg leading-tight">{viewingCategory.name}</h3>
-                  <p className="text-xs text-[#b99750] mt-0.5">{viewingCategory.subtitle_name || `/categories/${viewingCategory.slug}`}</p>
+                  <p className="text-xs text-[#b99750] mt-0.5">{viewingCategory.subtitle_name || `/${viewingCategory.slug}`}</p>
                 </div>
               </div>
               <button
@@ -483,7 +483,7 @@ export default function AdminCategoriesPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
                   <div>
                     <span className="text-[10px] uppercase font-bold text-gray-300 block">Category Route</span>
-                    <span className="font-mono text-xs text-[#b99750] font-bold">/categories/{viewingCategory.slug}</span>
+                    <span className="font-mono text-xs text-[#b99750] font-bold">/{viewingCategory.slug}</span>
                   </div>
                 </div>
               </div>
@@ -575,7 +575,7 @@ export default function AdminCategoriesPage() {
 
               <div className="flex items-center gap-2">
                 <Link
-                  href={`/categories/${viewingCategory.slug}`}
+                  href={`/${viewingCategory.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#141A24] hover:bg-[#1E2633] text-gray-300 text-xs font-bold border border-[#222C3D] transition-colors"
@@ -621,7 +621,7 @@ export default function AdminCategoriesPage() {
                     {activeCategory.id ? 'Edit Category' : 'Create New Category'}
                   </h3>
                   <span className="text-[11px] text-gray-400 font-mono">
-                    {activeCategory.slug ? `/categories/${activeCategory.slug}` : 'New series collection'}
+                    {activeCategory.slug ? `/${activeCategory.slug}` : 'New series collection'}
                   </span>
                 </div>
               </div>

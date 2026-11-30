@@ -180,7 +180,7 @@ export default function IndustriesExperience({ content = INDUSTRIES_DEFAULTS, hi
                   {industry.lines.length > 0 && (
                     <div className="xin-lines">
                       <span>{L.industriesServedBy}</span>
-                      {industry.lines.map(slug => <Link key={slug} href={`/categories/${slug}`}>{lineName(slug)} <ArrowUpRight size={12} /></Link>)}
+                      {industry.lines.map(slug => <Link key={slug} href={`/${slug}`}>{lineName(slug)} <ArrowUpRight size={12} /></Link>)}
                     </div>
                   )}
                 </li>

@@ -193,7 +193,7 @@ export default async function EventDetailPage({ params }: Props) {
                 {event.focusProducts.map((prod, idx) => (
                   <Link
                     key={idx}
-                    href={prod.slug ? `/categories/${prod.slug}` : '/categories'}
+                    href={prod.slug ? `/${prod.slug}` : '/categories'}
                     className="group p-4 rounded-2xl bg-[#FAF8F4] hover:bg-white border border-[#E6DBC6] hover:border-[#b99750] transition-all flex flex-col justify-between cursor-pointer"
                   >
                     <div>

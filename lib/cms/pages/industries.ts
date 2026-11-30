@@ -59,7 +59,7 @@ export const industriesPage = {
         heading: 'Custom formats',
         headingHighlight: 'to specification.',
         description: 'Our in-house CAD toolroom develops new container geometries and multi-cavity moulds. Tell us the product, the volume and the shipping route.',
-        button: { text: 'Discuss your requirement', link: '/contact' },
+        button: { text: 'Discuss your requirement', link: '/contact-us' },
       },
     },
   },

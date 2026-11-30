@@ -188,8 +188,8 @@ export async function POST(request: NextRequest) {
       revalidatePath('/', 'layout');
       revalidatePath('/products');
       revalidatePath('/categories');
-      revalidatePath(`/categories/${category_slug}`);
-      revalidatePath(`/categories/${category_slug}/${cleanSlug}`);
+      revalidatePath(`/${category_slug}`);
+      revalidatePath(`/${category_slug}/${cleanSlug}`);
     } catch {}
 
     return NextResponse.json({
@@ -315,8 +315,8 @@ export async function PUT(request: NextRequest) {
       revalidatePath('/', 'layout');
       revalidatePath('/products');
       revalidatePath('/categories');
-      revalidatePath(`/categories/${category_slug || currentProd.category_slug}`);
-      revalidatePath(`/categories/${category_slug || currentProd.category_slug}/${product_slug || currentProd.product_slug}`);
+      revalidatePath(`/${category_slug || currentProd.category_slug}`);
+      revalidatePath(`/${category_slug || currentProd.category_slug}/${product_slug || currentProd.product_slug}`);
     } catch {}
 
     return NextResponse.json({ success: true, message: 'Product updated successfully.' });
@@ -364,8 +364,8 @@ export async function DELETE(request: NextRequest) {
       revalidatePath('/', 'layout');
       revalidatePath('/products');
       revalidatePath('/categories');
-      revalidatePath(`/categories/${prod.category_slug}`);
-      revalidatePath(`/categories/${prod.category_slug}/${prod.product_slug}`);
+      revalidatePath(`/${prod.category_slug}`);
+      revalidatePath(`/${prod.category_slug}/${prod.product_slug}`);
     } catch {}
 
     return NextResponse.json({ success: true, message: 'Product deleted successfully.' });

@@ -36,7 +36,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const activeImage = activeVarietyObj?.image || product.image;
 
   const targetSlug = productSlug || product.product_slug;
-  const base = basePath ? `${basePath}/${categorySlug}` : `/categories/${categorySlug}`;
+  const base = basePath ? `${basePath}/${categorySlug}` : `/${categorySlug}`;
   const targetHref = `${base}/${targetSlug}${currentVarietySlug ? `?variety=${currentVarietySlug}` : ''
     }`;
 

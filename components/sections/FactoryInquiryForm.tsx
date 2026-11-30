@@ -7,7 +7,7 @@ import { ArrowRight, Lock, CheckCircle2, Loader2, AlertCircle } from 'lucide-rea
 import { productCategories } from '@/lib/data/products';
 
 // The home page form leaves out Company / Brand; the Contact page keeps it.
-export const FactoryInquiryForm: React.FC<{ showCompany?: boolean; sourcePage?: string }> = ({ showCompany = true, sourcePage = '/contact' }) => {
+export const FactoryInquiryForm: React.FC<{ showCompany?: boolean; sourcePage?: string }> = ({ showCompany = true, sourcePage = '/contact-us' }) => {
   const t = useSiteText().inquiryForm;
   const [formData, setFormData] = useState({
     name: '',

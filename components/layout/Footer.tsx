@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation';
 import { PhoneCall, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { productCategories } from '@/lib/data/products';
 import { FooterDeliveryArt } from './FooterDeliveryArt';
+import { CopyButton } from '../ui/CopyButton';
 
 export interface FooterProps {
   initialSettings?: any;
@@ -99,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({ initialSettings, initialCategori
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[13px] font-semibold text-gray-600">
               {categories.map((cat) => (
                 <li key={cat.id || cat.slug}>
-                  <Link href={`/categories/${cat.slug}`} className="hover:text-[#b99750] transition-colors flex items-center gap-2">
+                  <Link href={`/${cat.slug}`} className="hover:text-[#b99750] transition-colors flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#b99750] shrink-0" />
                     <span>{cat.name}</span>
                   </Link>
@@ -158,12 +159,15 @@ export const Footer: React.FC<FooterProps> = ({ initialSettings, initialCategori
                     {phoneList.map((num, i) => (
                       <React.Fragment key={num}>
                         {i > 0 && <span className="text-gray-400">/</span>}
-                        <a
-                          href={`tel:${num.replace(/[^0-9+]/g, '')}`}
-                          className="hover:text-[#b99750] transition-colors whitespace-nowrap font-medium"
-                        >
-                          {num}
-                        </a>
+                        <span className="inline-flex items-center gap-0.5 whitespace-nowrap">
+                          <a
+                            href={`tel:${num.replace(/[^0-9+]/g, '')}`}
+                            className="hover:text-[#b99750] transition-colors font-medium"
+                          >
+                            {num}
+                          </a>
+                          <CopyButton value={num} label="phone number" />
+                        </span>
                       </React.Fragment>
                     ))}
                   </div>
@@ -183,6 +187,7 @@ export const Footer: React.FC<FooterProps> = ({ initialSettings, initialCategori
                         >
                           {domesticEmail}
                         </a>
+                        <CopyButton value={domesticEmail} label="email" />
                       </div>
                     )}
                     {domesticEmail && exportEmailList.length > 0 && (
@@ -200,6 +205,7 @@ export const Footer: React.FC<FooterProps> = ({ initialSettings, initialCategori
                             >
                               {mail}
                             </a>
+                            <CopyButton value={mail} label="email" />
                           </React.Fragment>
                         ))}
                       </div>

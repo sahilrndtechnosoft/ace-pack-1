@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
     );
     return [
       ...legacyRedirects,
+      // Pages moved to new URLs; old links and the live site's /aboutus and /contactus keep working.
+      ...['/about', '/aboutus'].map((source) => ({ source, destination: '/about-us', statusCode: 301 as const })),
+      ...['/contact', '/contactus'].map((source) => ({ source, destination: '/contact-us', statusCode: 301 as const })),
+      { source: '/categories/:category/:product', destination: '/:category/:product', statusCode: 301 as const },
+      { source: '/categories/:category', destination: '/:category', statusCode: 301 as const },
       // Certificates are view-only: block the direct file link (307 so browsers don't cache it forever).
       { source: '/downloads/certificates/:path*', destination: '/quality', statusCode: 307 as const },
       // Documents are released only through an approved request's emailed link (/api/documents/download).

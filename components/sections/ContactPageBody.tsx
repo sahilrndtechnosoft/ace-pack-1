@@ -11,11 +11,11 @@ export async function ContactPageBody({ breadcrumb }: { breadcrumb: { name: stri
   const { banner, details: d, form, map } = content;
   // Only digits, dot, comma and minus reach the Google Maps URLs.
   const coords = /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(map.coordinates.replace(/\s/g, '')) ? map.coordinates.replace(/\s/g, '') : '20.4519,72.8590';
-  const phone = settings.contact_phone || settings.contact_phone_domestic || settings.header_settings?.topbarPhone || '+91 98251 20023 / +91 98251 47525';
-  const email = settings.contact_email || settings.contact_email_domestic || settings.footer_settings?.domesticEmail || 'acepack2011@gmail.com';
-  const whatsapp = settings.contact_whatsapp || settings.whatsapp_number || settings.header_settings?.topbarPhone || '+91 99250 15906';
+  const phone: string = String(settings.contact_phone || settings.contact_phone_domestic || settings.header_settings?.topbarPhone || '+91 98251 20023 / +91 98251 47525');
+  const email: string = String(settings.contact_email || settings.contact_email_domestic || settings.footer_settings?.domesticEmail || 'acepack2011@gmail.com');
+  const whatsapp: string = String(settings.contact_whatsapp || settings.whatsapp_number || settings.header_settings?.topbarPhone || '+91 99250 15906');
   return (
-    <div className="bg-[#FAF8F4] min-h-screen text-[#1A1D20] pb-24">
+    <div className="bg-[#FAF8F4] min-h-screen text-[#1A1D20]">
       {show('banner') && (
         <PageBanner title={banner.title} subtitle={banner.subtitle} badge={banner.badge} bgImage={banner.bgImage} breadcrumbs={[breadcrumb]} />
       )}
@@ -65,7 +65,20 @@ export async function ContactPageBody({ breadcrumb }: { breadcrumb: { name: stri
                     </div>
                     <div>
                       <span className="text-[10px] font-bold text-[#a8812f] uppercase tracking-wider block mb-1">{d.phoneLabel}</span>
-                      <h3 className="text-base font-bold text-[#1A1D20] mb-1">{phone}</h3>
+                      <h3 className="text-base font-bold text-[#1A1D20] mb-1 flex flex-wrap items-center gap-x-2">
+                        {phone.split('/').map((num: string, i: number, arr: string[]) => {
+                          const clean = num.trim();
+                          const dial = clean.replace(/[^0-9+]/g, '');
+                          return (
+                            <React.Fragment key={clean}>
+                              <a href={`tel:${dial}`} className="hover:text-[#a8812f] transition-colors whitespace-nowrap">
+                                {clean}
+                              </a>
+                              {i < arr.length - 1 && <span className="text-gray-400">/</span>}
+                            </React.Fragment>
+                          );
+                        })}
+                      </h3>
                       <p className="text-xs text-gray-600">{d.phoneHours}</p>
                     </div>
                   </div>
@@ -76,8 +89,36 @@ export async function ContactPageBody({ breadcrumb }: { breadcrumb: { name: stri
                     </div>
                     <div>
                       <span className="text-[10px] font-bold text-[#a8812f] uppercase tracking-wider block mb-1">{d.emailLabel}</span>
-                      <h3 className="text-base font-bold text-[#1A1D20] mb-1">{email}</h3>
-                      <p className="text-xs text-gray-600">Domestic: {email} | Export: {d.exportEmail}</p>
+                      <h3 className="text-base font-bold text-[#1A1D20] mb-1">
+                        <a href={`mailto:${email}`} className="hover:text-[#a8812f] transition-colors whitespace-nowrap">
+                          {email}
+                        </a>
+                      </h3>
+                      <p className="text-xs text-gray-600 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                        <span className="whitespace-nowrap">
+                          Domestic:{' '}
+                          <a href={`mailto:${email}`} className="hover:text-[#a8812f] transition-colors underline-offset-2 hover:underline">
+                            {email}
+                          </a>
+                        </span>
+                        {d.exportEmail && (
+                          <>
+                            <span className="text-gray-300 mx-0.5">|</span>
+                            <span>Export:</span>
+                            {d.exportEmail.split('/').map((em: string, i: number, arr: string[]) => {
+                              const clean = em.trim();
+                              return (
+                                <React.Fragment key={clean}>
+                                  <a href={`mailto:${clean}`} className="hover:text-[#a8812f] transition-colors underline-offset-2 hover:underline whitespace-nowrap">
+                                    {clean}
+                                  </a>
+                                  {i < arr.length - 1 && <span className="text-gray-300">/</span>}
+                                </React.Fragment>
+                              );
+                            })}
+                          </>
+                        )}
+                      </p>
                     </div>
                   </div>
 
@@ -87,7 +128,16 @@ export async function ContactPageBody({ breadcrumb }: { breadcrumb: { name: stri
                     </div>
                     <div>
                       <span className="text-[10px] font-bold text-[#a8812f] uppercase tracking-wider block mb-1">{d.whatsappLabel}</span>
-                      <h3 className="text-base font-bold text-[#1A1D20] mb-2">{whatsapp}</h3>
+                      <h3 className="text-base font-bold text-[#1A1D20] mb-2">
+                        <a
+                          href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(d.whatsappMessage)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-[#128C7E] transition-colors"
+                        >
+                          {whatsapp}
+                        </a>
+                      </h3>
                       <a
                         href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(d.whatsappMessage)}`}
                         target="_blank"

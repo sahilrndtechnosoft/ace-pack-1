@@ -143,7 +143,15 @@ export default function DownloadRequestsPage() {
                     <p className="font-bold text-white">{item.name}</p>
                     <p className="text-xs text-gray-400">{item.company || '—'}{item.industry ? ` · ${item.industry}` : ''}</p>
                     <p className="text-xs text-gray-300 mt-1">
-                      <a href={`mailto:${item.email}`} className="hover:text-[#b99750]">{item.email}</a> · {item.phone}
+                      <a href={`mailto:${item.email}`} className="hover:text-[#b99750]">{item.email}</a>
+                      {item.phone && (
+                        <>
+                          {' · '}
+                          <a href={`tel:${item.phone.replace(/[^0-9+]/g, '')}`} className="hover:text-[#b99750]">
+                            {item.phone}
+                          </a>
+                        </>
+                      )}
                     </p>
                   </td>
                   <td className="px-4 py-3 text-gray-200 max-w-xs">{item.document_title}</td>

@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { Search, ArrowRight, ArrowLeft, X, AlertCircle } from 'lucide-react';
+import { Search, ArrowRight, ArrowLeft, X, AlertCircle, Clock } from 'lucide-react';
 import { Reveal } from '@/components/ui/Reveal';
 import type { BlogPost } from '@/lib/data/blogs';
 
@@ -218,7 +218,8 @@ export const BlogCatalogClient: React.FC<BlogCatalogClientProps> = ({ initialPos
                     </div>
 
                     <p className="text-xs text-gray-500">
-                      {featuredPost.date} <span aria-hidden="true">·</span> {featuredPost.readTime}
+                      {featuredPost.date} <span aria-hidden="true">·</span>{' '}
+                      <span className="inline-flex items-center gap-1 align-middle"><Clock className="w-3.5 h-3.5 text-[#a8812f]" aria-hidden="true" />{featuredPost.readTime}</span>
                     </p>
                   </div>
                 </div>
@@ -261,7 +262,8 @@ export const BlogCatalogClient: React.FC<BlogCatalogClientProps> = ({ initialPos
                     </div>
 
                     <p className="px-6 pb-6 text-xs text-gray-500">
-                      {post.date} <span aria-hidden="true">·</span> {post.readTime}
+                      {post.date} <span aria-hidden="true">·</span>{' '}
+                      <span className="inline-flex items-center gap-1 align-middle"><Clock className="w-3.5 h-3.5 text-[#a8812f]" aria-hidden="true" />{post.readTime}</span>
                     </p>
                   </article>
                 </Reveal>

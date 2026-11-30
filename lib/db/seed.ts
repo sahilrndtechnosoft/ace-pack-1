@@ -216,7 +216,7 @@ export async function seedDatabase(db: mysql.Pool): Promise<void> {
       content: {
         heading: 'Ready to elevate your packaging programme?',
         lead: 'Discuss bespoke mould tooling, or get competitive volume pricing for wholesale container supply.',
-        primaryButton: { text: 'Contact Our Team', link: '/contact' },
+        primaryButton: { text: 'Contact Our Team', link: '/contact-us' },
         secondaryButton: { text: 'Download Full Catalog', link: '/downloads' },
         phone: '+91 99250 15906',
       },
@@ -527,7 +527,7 @@ export async function seedDatabase(db: mysql.Pool): Promise<void> {
         heading: 'Need a customized shape, volume or IML decoration?',
         lead: 'Our in-house mould tooling engineers in Daman develop bespoke packaging for restaurant chains and food brands.',
         button_text: 'Contact Engineering Team',
-        button_link: '/contact',
+        button_link: '/contact-us',
       },
     },
   ];
@@ -813,10 +813,10 @@ export async function seedDatabase(db: mysql.Pool): Promise<void> {
       value: JSON.stringify({
         logo: '/images/Ace_New_Update_Logo-01.png',
         ctaButtonText: 'Contact Us',
-        ctaButtonLink: '/contact',
+        ctaButtonLink: '/contact-us',
         topbarPhone: '+91 99250 15906',
         navLinks: [
-          { label: 'About Us', href: '/about' },
+          { label: 'About Us', href: '/about-us' },
           { label: 'Our Products', href: '/categories', hasMegaMenu: true },
           { label: 'Resources', href: '/resources', hasDropdown: true },
           { label: 'Exhibitions & Events', href: '/events' },
