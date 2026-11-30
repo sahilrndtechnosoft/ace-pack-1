@@ -36,9 +36,25 @@ export async function ContactPageBody({ breadcrumb }: { breadcrumb: { name: stri
                     <div>
                       <span className="text-[10px] font-bold text-[#a8812f] uppercase tracking-wider block mb-1">{d.addressLabel}</span>
                       <h3 className="text-base font-bold text-[#1A1D20] mb-1">{d.addressTitle}</h3>
-                      <p className="text-xs text-gray-600 leading-relaxed">
-                        <strong>Unit 1:</strong> {d.unit1Address}<br />
-                        <strong>Unit 2:</strong> {d.unit2Address}
+                      <p className="text-xs text-gray-600 leading-relaxed space-y-1">
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.unit1Address)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-[#a8812f] transition-colors block"
+                          title="View Unit 1 on Google Maps"
+                        >
+                          <strong>Unit 1:</strong> {d.unit1Address}
+                        </a>
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.unit2Address)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-[#a8812f] transition-colors block"
+                          title="View Unit 2 on Google Maps"
+                        >
+                          <strong>Unit 2:</strong> {d.unit2Address}
+                        </a>
                       </p>
                     </div>
                   </div>

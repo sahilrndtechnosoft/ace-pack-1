@@ -115,22 +115,34 @@ export const Footer: React.FC<FooterProps> = ({ initialSettings, initialCategori
           {(site.unit1Address || site.unit2Address) && (
             <div className={`grid grid-cols-1 ${site.unit1Address && site.unit2Address ? 'xl:grid-cols-2' : ''} gap-x-10 gap-y-2.5`}>
               {site.unit1Address && (
-                <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-                  <MapPin className="w-4 h-4 text-[#b99750] shrink-0 mt-0.5 sm:mt-0" />
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.unit1Address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start sm:items-center gap-2.5 min-w-0 group hover:text-[#b99750] transition-colors"
+                  title="View Unit 1 location on Google Maps"
+                >
+                  <MapPin className="w-4 h-4 text-[#b99750] shrink-0 mt-0.5 sm:mt-0 group-hover:scale-110 transition-transform" />
                   <span className="leading-relaxed">
-                    <strong className="font-semibold text-gray-900">Unit 1:</strong>{' '}
+                    <strong className="font-semibold text-gray-900 group-hover:text-[#b99750] transition-colors">Unit 1:</strong>{' '}
                     {site.unit1Address}
                   </span>
-                </div>
+                </a>
               )}
               {site.unit2Address && (
-                <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-                  <MapPin className="w-4 h-4 text-[#b99750] shrink-0 mt-0.5 sm:mt-0" />
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.unit2Address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start sm:items-center gap-2.5 min-w-0 group hover:text-[#b99750] transition-colors"
+                  title="View Unit 2 location on Google Maps"
+                >
+                  <MapPin className="w-4 h-4 text-[#b99750] shrink-0 mt-0.5 sm:mt-0 group-hover:scale-110 transition-transform" />
                   <span className="leading-relaxed">
-                    <strong className="font-semibold text-gray-900">Unit 2:</strong>{' '}
+                    <strong className="font-semibold text-gray-900 group-hover:text-[#b99750] transition-colors">Unit 2:</strong>{' '}
                     {site.unit2Address}
                   </span>
-                </div>
+                </a>
               )}
             </div>
           )}
