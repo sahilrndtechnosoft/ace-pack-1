@@ -4,7 +4,7 @@ import { Component, useCallback, useEffect, useRef, useState, type ReactNode } f
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { motion, MotionConfig, useReducedMotion, type MotionProps } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, ArrowRight, Plus, Rotate3D, MoveUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ArrowRight, Rotate3D, MoveUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { products, containerFinishes, initialSceneState, defaultFinish } from './config';
@@ -308,7 +308,6 @@ export default function HomeExperience({ content = HOME_DEFAULTS, hidden = [] }:
         <div className="xp-pattern" aria-hidden="true" />
         <div className="xp-manufacturing-top">
           <span className="xp-eyebrow">{manufacturing.eyebrow}</span>
-          <Plus size={30} />
         </div>
         <div className="xp-manufacturing-header">
           <Reveal>
