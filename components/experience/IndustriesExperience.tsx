@@ -91,8 +91,7 @@ export default function IndustriesExperience({ content = INDUSTRIES_DEFAULTS, hi
       // Touch layouts: each row's cover drifts inside its frame as it passes.
       gsap.matchMedia().add('(max-width: 900px)', () => {
         gsap.utils.toArray<HTMLElement>('.xin-row-cover img').forEach(img => {
-          // Scale 1.12 overhangs the frame by 6% per edge, so a ±5% drift never shows a blank edge.
-          gsap.fromTo(img, { yPercent: -5, scale: 1.12 }, { yPercent: 5, scale: 1.12, ease: 'none',
+          gsap.fromTo(img, { yPercent: -7, scale: 1.12 }, { yPercent: 7, scale: 1.04, ease: 'none',
             scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
         });
       });
