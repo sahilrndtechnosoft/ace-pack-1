@@ -57,14 +57,14 @@ export const homeIndustries = {
   heading: '1,000+ brands served across India and 12 export markets.',
   description: 'Packaging solutions engineered for what your product needs to do — from rapid delivery to shelf-ready retail presentation.',
   cards: [
-    { title: 'Foodservice', description: 'Engineered for high-volume takeaway: leak-proof snap seal, microwave-safe, and rigid stacking base.', image: '/images/gallery/bento-meal.webp', link: '/categories/re-series' },
-    { title: 'Quick Commerce', description: 'Built for 10-minute delivery: tamper-evident, light, durable and 100% recyclable virgin PP.', image: '/images/food-pairings/salad-bowl.webp', link: '/categories/re-series' },
-    { title: 'Personal Care', description: 'Airtight security and portion precision: sterile food-grade packaging for pharma and wellness.', image: '/images/gallery/hinge-cups.webp', link: '/categories/hinge-cups' },
-    { title: 'Dairy', description: 'Hermetically sealed round tubs: freezer-to-table integrity for yogurt, curd, paneer and butter.', image: '/images/gallery/kitchen-set.webp', link: '/categories/deli-series' },
-    { title: 'Confectionery', description: 'Crystal-clear rigid boxes: aroma-preserving display for traditional mithai, cookies and dry fruits.', image: '/images/gallery/sweet-box.webp', link: '/categories/sweet-box-containers' },
-    { title: 'Frozen Foods', description: 'Deep-freeze resistant down to −20°C: crack-proof walls preventing freezer burn and brittleness.', image: '/images/gallery/ro-series.webp', link: '/categories/ro-series' },
-    { title: 'Bakery', description: 'Optical clarity presentation: rigid dome containers for pastries, cakes, croissants and fresh prep.', image: '/images/food-pairings/burger-meal.webp', link: '/categories/flat-containers' },
-    { title: 'Fashion & FMCG', description: 'High-speed automated filling ready: uniform wall thickness and tamper-resistant retail display.', image: '/images/gallery/studio-range.webp', link: '/categories/deli-series' },
+    { title: 'Foodservice', description: 'Engineered for high-volume takeaway: leak-proof snap seal, microwave-safe, and rigid stacking base.', image: '/images/gallery/bento-meal.webp', link: '/re-series' },
+    { title: 'Quick Commerce', description: 'Built for 10-minute delivery: tamper-evident, light, durable and 100% recyclable virgin PP.', image: '/images/food-pairings/salad-bowl.webp', link: '/re-series' },
+    { title: 'Personal Care', description: 'Airtight security and portion precision: sterile food-grade packaging for pharma and wellness.', image: '/images/gallery/hinge-cups.webp', link: '/hinge-cups' },
+    { title: 'Dairy', description: 'Hermetically sealed round tubs: freezer-to-table integrity for yogurt, curd, paneer and butter.', image: '/images/gallery/kitchen-set.webp', link: '/deli-series' },
+    { title: 'Confectionery', description: 'Crystal-clear rigid boxes: aroma-preserving display for traditional mithai, cookies and dry fruits.', image: '/images/gallery/sweet-box.webp', link: '/sweet-box-containers' },
+    { title: 'Frozen Foods', description: 'Deep-freeze resistant down to −20°C: crack-proof walls preventing freezer burn and brittleness.', image: '/images/gallery/ro-series.webp', link: '/ro-series' },
+    { title: 'Bakery', description: 'Optical clarity presentation: rigid dome containers for pastries, cakes, croissants and fresh prep.', image: '/images/food-pairings/burger-meal.webp', link: '/flat-containers' },
+    { title: 'Fashion & FMCG', description: 'High-speed automated filling ready: uniform wall thickness and tamper-resistant retail display.', image: '/images/gallery/studio-range.webp', link: '/deli-series' },
   ],
 };
 
