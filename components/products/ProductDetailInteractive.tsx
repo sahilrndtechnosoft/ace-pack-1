@@ -521,19 +521,20 @@ export const ProductDetailInteractive: React.FC<ProductDetailInteractiveProps> =
               </div>
             </div>
 
-            {/* Direct Brochure Download Action */}
-            {/* <div className="flex flex-wrap items-center gap-3 pt-2">
+            {/* Data sheet request: opens the document popup (sent after admin approval). */}
+            <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:items-center sm:gap-3">
               <button
+                type="button"
                 onClick={() => setCatalogueOpen(true)}
-                className="inline-flex items-center gap-2 text-xs font-bold text-[var(--ace-ink)] bg-[#FAF8F4] border border-[#E6DBC6] rounded-xl px-4 py-2.5 hover:border-[#b99750] transition-colors cursor-pointer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#b99750] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#a6843e] cursor-pointer"
               >
-                <FileDown className="w-4 h-4 text-[#b99750]" />
+                <FileDown className="w-4 h-4" aria-hidden="true" />
                 <span>{t.datasheetButtonText}</span>
               </button>
               <span className="text-[11px] text-gray-500">
                 {t.datasheetNote}
               </span>
-            </div> */}
+            </div>
           </div>
 
         </div>

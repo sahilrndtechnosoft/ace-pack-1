@@ -32,7 +32,7 @@ export const footerDefaults = {
   unit1Address: 'Survey No. 111, Gala No. 2, Village Dori Kadaiya, Daman - 396210',
   unit2Address: 'Survey No. 201/(24), Nr. Atiyawad Check Post, Dabhel, Daman - 396210',
   phoneNumbers: '(+91) 99250 15906 / (+91) 99251 55799',
-  domesticEmail: 'acepack2011@gmail.com',
+  domesticEmail: 'sales@acepack.co.in',
   exportEmail: 'sales@acepack.co.in / exports@acepack.co.in',
   quickLinksHeading: 'Quick Links',
   quickLinks: [
@@ -145,7 +145,7 @@ export const siteTextDefaults = {
     applicationsHeading: 'Recommended Food & Culinary Applications',
     descriptionHeading: 'Product Description',
     featuresHeading: 'Key Features',
-    datasheetButtonText: 'Download Technical Datasheet',
+    datasheetButtonText: 'Download Data Sheet',
     datasheetNote: 'Official specifications and food contact certification documentation.',
   },
   labels: {

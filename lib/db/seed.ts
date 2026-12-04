@@ -831,7 +831,7 @@ export async function seedDatabase(db: mysql.Pool): Promise<void> {
         logo: '/images/Ace_New_Update_Logo-01.png',
         description: 'Ace Packaging is an ISO 9001:2015 certified manufacturer of premium injection moulded and thermoformed food containers. Engineered from 100% prime virgin PP 05 in Daman, India for global food brands.',
         copyrightText: '© 2026 Ace Packaging. All rights reserved. ISO 9001:2015 Certified Manufacturing Facility.',
-        domesticEmail: 'acepack2011@gmail.com',
+        domesticEmail: 'sales@acepack.co.in',
         exportEmail: 'sales@acepack.co.in / exports@acepack.co.in',
         phoneNumbers: '(+91) 99250 15906 / (+91) 99251 55799',
         address: 'Survey No: 142/1, Dabhel, Daman - 396210, India',

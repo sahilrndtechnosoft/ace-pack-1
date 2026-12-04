@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { HorizontalGallery } from '@/components/gallery/HorizontalGallery';
+import { InquiryButton } from '@/components/ui/InquiryButton';
 import { getPageContent, cmsMetadata } from '@/lib/db/content';
 
 const staticMetadata: Metadata = {
@@ -54,13 +55,15 @@ export default async function GalleryPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
-                href={cta.primaryButton.link}
-                className="inline-flex items-center gap-2 bg-[#cfa144] hover:bg-[#1A1D20] hover:text-[#faf8f4] text-[#1A1D20] text-xs font-bold px-5 py-3 sm:px-7 sm:py-4 rounded-full uppercase tracking-wide sm:tracking-[0.14em] transition-colors"
+              {/* Opens the enquiry popup in place rather than leaving the gallery. */}
+              <InquiryButton
+                sourcePage="/gallery"
+                title={cta.primaryButton.text}
+                className="inline-flex items-center gap-2 bg-[#cfa144] hover:bg-[#b88c32] text-[#1A1D20] text-xs font-bold px-5 py-3 sm:px-7 sm:py-4 rounded-full uppercase tracking-wide sm:tracking-[0.14em] transition-colors cursor-pointer"
               >
                 <span>{cta.primaryButton.text}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </InquiryButton>
               <Link
                 href={cta.secondaryButton.link}
                 className="inline-flex items-center gap-2 border border-white/25 hover:border-[#cfa144] hover:text-[#a8812f] text-white text-xs font-bold px-5 py-3 sm:px-7 sm:py-4 rounded-full uppercase tracking-wide sm:tracking-[0.14em] transition-colors"
