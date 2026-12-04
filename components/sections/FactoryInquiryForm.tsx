@@ -3,11 +3,16 @@ import { useSiteText } from '@/components/layout/SiteTextProvider';
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Lock, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
+import { ArrowRight, Lock, CheckCircle2, Loader2, AlertCircle, ChevronDown } from 'lucide-react';
 import { productCategories } from '@/lib/data/products';
 
 // The home page form leaves out Company / Brand; the Contact page keeps it.
-export const FactoryInquiryForm: React.FC<{ showCompany?: boolean; sourcePage?: string }> = ({ showCompany = true, sourcePage = '/contact-us' }) => {
+// `compact` tightens spacing for the popup, where screen height is scarce.
+export const FactoryInquiryForm: React.FC<{ showCompany?: boolean; sourcePage?: string; compact?: boolean }> = ({
+  showCompany = true,
+  sourcePage = '/contact-us',
+  compact = false,
+}) => {
   const t = useSiteText().inquiryForm;
   const [formData, setFormData] = useState({
     name: '',
@@ -142,7 +147,7 @@ export const FactoryInquiryForm: React.FC<{ showCompany?: boolean; sourcePage?: 
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit} className={compact ? 'space-y-3.5' : 'space-y-4'} noValidate>
       {error && (
         <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
@@ -254,16 +259,19 @@ export const FactoryInquiryForm: React.FC<{ showCompany?: boolean; sourcePage?: 
         <label className="text-[11px] font-bold text-[#1A1D20] uppercase block mb-1">
           {t.categoryLabel}
         </label>
-        <select
-          value={formData.category}
-          onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-          className="w-full bg-[#FAF8F4] border border-[#E6DBC6] rounded-xl px-4 py-3 text-xs text-gray-700 focus:outline-none focus:border-[#cfa144] focus:ring-4 focus:ring-[#cfa144]/10 transition-all duration-200"
-        >
-          <option value="">{t.categoryPrompt}</option>
-          {productCategories.map((cat) => (
-            <option key={cat.id} value={cat.name}>{cat.name}</option>
-          ))}
-        </select>
+        <div className="relative">
+          <select
+            value={formData.category}
+            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+            className="w-full appearance-none bg-[#FAF8F4] border border-[#E6DBC6] rounded-xl pl-4 pr-10 py-3 text-xs text-gray-700 focus:outline-none focus:border-[#cfa144] focus:ring-4 focus:ring-[#cfa144]/10 transition-all duration-200 cursor-pointer"
+          >
+            <option value="">{t.categoryPrompt}</option>
+            {productCategories.map((cat) => (
+              <option key={cat.id} value={cat.name}>{cat.name}</option>
+            ))}
+          </select>
+          <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a8812f]" />
+        </div>
       </div>
 
       <div>
@@ -271,7 +279,7 @@ export const FactoryInquiryForm: React.FC<{ showCompany?: boolean; sourcePage?: 
           {t.messageLabel} <span className="text-red-500">*</span>
         </label>
         <textarea
-          rows={4}
+          rows={compact ? 3 : 4}
           required
           placeholder={t.messagePlaceholder}
           value={formData.message}
