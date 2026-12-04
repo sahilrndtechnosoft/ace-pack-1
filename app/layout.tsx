@@ -32,7 +32,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.acepack.co.in'),
     title: "Ace Packaging | Premium Plastic Food Containers",
     description: "Manufacturer and global exporter of high-quality plastic food containers, hinge cups, portion cups, RO series, meal containers, and sweet containers.",
-    icons: { icon: hasCustomFavicon ? favicon : DEFAULT_ICONS, apple: '/apple-icon.png' },
+    // Icons live in public/, not as app/ icon files: Next.js file icons would override this CMS setting.
+    icons: { icon: hasCustomFavicon ? favicon : DEFAULT_ICONS, apple: hasCustomFavicon ? favicon : '/apple-icon.png' },
   };
 }
 
