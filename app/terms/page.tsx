@@ -4,6 +4,7 @@ import { CheckCircle2, Factory, FileCheck, ShieldCheck, Truck } from 'lucide-rea
 import { PageBanner } from '@/components/ui/PageBanner';
 import { LegalDocument } from '@/components/sections/LegalDocument';
 import { getPageContent, cmsMetadata } from '@/lib/db/content';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 const staticMetadata: Metadata = {
   title: 'Terms & Conditions | Ace Packaging Solutions',
@@ -26,6 +27,7 @@ export default async function TermsAndConditionsPage() {
         <PageBanner title={banner.title} subtitle={banner.subtitle} badge={banner.badge} bgImage={banner.bgImage} breadcrumbs={[{ name: 'Terms & Conditions', href: '/terms' }]} />
       )}
       {!hidden.includes('document') && <LegalDocument doc={document} icons={CLAUSE_ICONS} />}
+      <PageFaq slug="terms" />
     </div>
   );
 }

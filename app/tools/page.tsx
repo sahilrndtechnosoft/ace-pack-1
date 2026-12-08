@@ -3,6 +3,7 @@ import { ToolsCalculator } from '@/components/sections/ToolsCalculator';
 import '@/components/sections/resource-pages.css';
 const staticMetadata: Metadata = {title:'Packaging Tools | Ace Packaging',description:'Convert container capacities and estimate cartons for your packaging requirements.'};
 import { cmsMetadata, getPageContent } from '@/lib/db/content';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 export function generateMetadata(): Promise<Metadata> {
   return cmsMetadata('tools', staticMetadata);
@@ -25,6 +26,7 @@ export default async function ToolsPage() {
         <ToolsCalculator />
         {!hidden.includes('note') && <p className="resource-note">{note.text}</p>}
       </div>
+      <PageFaq slug="tools" />
     </div>
   );
 }

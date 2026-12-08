@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import AboutExperience from '@/components/experience/AboutExperience';
 import { getPageContent, cmsMetadata } from '@/lib/db/content';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,5 +20,10 @@ export function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
   const { content, hidden } = await getPageContent('about');
-  return <AboutExperience content={content} hidden={hidden} />;
+  return (
+    <>
+      <AboutExperience content={content} hidden={hidden} />
+      <PageFaq slug="about" />
+    </>
+  );
 }

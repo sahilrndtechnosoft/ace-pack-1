@@ -8,6 +8,7 @@ import { ProductDetailInteractive } from '@/components/products/ProductDetailInt
 import { ProductCard } from '@/components/products/ProductCard';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
+import { PageFaq } from '@/components/sections/PageFaq';
 import {
   getAllLiveProductPaths,
   resolveLiveProduct,
@@ -187,6 +188,7 @@ export default async function LiveProductPage({ params }: LiveProductPageProps) 
           )}
         </div>
       </section>
+      <PageFaq slug="product_pages" />
     </div>
   );
 }

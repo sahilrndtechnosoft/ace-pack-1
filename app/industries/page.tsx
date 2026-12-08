@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import IndustriesExperience from '@/components/experience/IndustriesExperience';
 import { cmsMetadata, getPageContent } from '@/lib/db/content';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 const staticMetadata: Metadata = {
   title: 'Industries We Serve | Ace Packaging Food Packaging',
@@ -13,5 +14,10 @@ export function generateMetadata(): Promise<Metadata> {
 
 export default async function IndustriesPage() {
   const { content, hidden } = await getPageContent('industries');
-  return <IndustriesExperience content={content} hidden={hidden} />;
+  return (
+    <>
+      <IndustriesExperience content={content} hidden={hidden} />
+      <PageFaq slug="industries" />
+    </>
+  );
 }

@@ -13,6 +13,7 @@ import { contactPage, downloadsPage, blogPage } from './pages/contact-downloads-
 import { oemPage, customizationPage } from './pages/oem';
 import { industriesPage } from './pages/industries';
 import { toolsPage } from './pages/tools';
+import { productPagesFaq, withPageFaq } from './pages/page-faq';
 
 export interface CmsSectionDef {
   label: string;
@@ -47,24 +48,26 @@ export const MANAGED_ELSEWHERE: Record<string, { text: string; href: string; lin
 };
 
 export const CMS_PAGES = {
+  // Home and the FAQ page have their own FAQ sections; every other page gets the shared one.
   home: homePage,
-  about: aboutPage,
-  products: productsPage,
-  categories: categoriesPage,
-  quality: qualityPage,
-  process: processPage,
+  about: withPageFaq(aboutPage),
+  products: withPageFaq(productsPage),
+  categories: withPageFaq(categoriesPage),
+  quality: withPageFaq(qualityPage),
+  process: withPageFaq(processPage),
   faq: faqPage,
-  gallery: galleryPage,
-  capabilities: capabilitiesPage,
-  contact: contactPage,
-  downloads: downloadsPage,
-  blog: blogPage,
-  industries: industriesPage,
-  oem: oemPage,
-  customization: customizationPage,
-  tools: toolsPage,
-  privacy: privacyPage,
-  terms: termsPage,
+  gallery: withPageFaq(galleryPage),
+  capabilities: withPageFaq(capabilitiesPage),
+  contact: withPageFaq(contactPage),
+  downloads: withPageFaq(downloadsPage),
+  blog: withPageFaq(blogPage),
+  industries: withPageFaq(industriesPage),
+  oem: withPageFaq(oemPage),
+  customization: withPageFaq(customizationPage),
+  tools: withPageFaq(toolsPage),
+  privacy: withPageFaq(privacyPage),
+  terms: withPageFaq(termsPage),
+  product_pages: productPagesFaq,
 } satisfies Record<string, CmsPageDef>;
 
 export type CmsPageSlug = keyof typeof CMS_PAGES;

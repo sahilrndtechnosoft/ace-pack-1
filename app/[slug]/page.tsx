@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { cmsMetadata, getCustomPage } from '@/lib/db/content';
+import { PageFaqView } from '@/components/sections/PageFaq';
 import { CategoryDetailPage, categoryMetadata, findCategory } from '@/components/categories/CategoryDetailPage';
 
 // Serves product categories (/hinge-cups) and pages created in the admin (Website Pages → Create
@@ -62,6 +63,7 @@ export default async function CustomCmsPage({ params }: Props) {
           </div>
         </section>
       )}
+      {show('page_faq') && <PageFaqView content={page.content.page_faq} />}
     </div>
   );
 }

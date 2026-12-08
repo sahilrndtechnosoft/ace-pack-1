@@ -1,6 +1,7 @@
 import mysql from 'mysql2/promise';
 import { seedDatabase } from './seed';
 import { CMS_PAGES, SEO_ONLY_PAGES } from '../cms/registry';
+import { customPageDef, isBuiltInSlug } from '../cms/pages/custom';
 
 let pool: mysql.Pool | null = null;
 let initialized = false;
@@ -401,6 +402,22 @@ async function syncCmsRegistry(db: mysql.Pool): Promise<void> {
     );
     let order = 0;
     for (const [key, section] of Object.entries(page.sections as Record<string, { label: string; content: unknown }>)) {
+      order += 1;
+      const json = JSON.stringify(section.content);
+      await db.query(
+        `INSERT INTO sections (id, page_slug, section_key, title, subtitle, draft_content, published_content, is_enabled, is_published, sort_order, created_at, updated_at)
+         VALUES (?, ?, ?, ?, '', ?, ?, 1, 1, ?, NOW(), NOW())
+         ON DUPLICATE KEY UPDATE id = id`,
+        [`sec_${slug}_${key}`, slug, key, section.label, json, json, order]
+      );
+    }
+  }
+  // Admin-created pages get rows for sections added to their template later (e.g. FAQ).
+  const [customRows] = await db.query('SELECT slug, title FROM pages');
+  for (const { slug, title } of customRows as Array<{ slug: string; title: string }>) {
+    if (isBuiltInSlug(slug) || slug in SEO_ONLY_PAGES) continue;
+    let order = 0;
+    for (const [key, section] of Object.entries(customPageDef(title).sections as Record<string, { label: string; content: unknown }>)) {
       order += 1;
       const json = JSON.stringify(section.content);
       await db.query(

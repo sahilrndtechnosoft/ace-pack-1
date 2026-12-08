@@ -11,6 +11,7 @@ import { ProductDetailInteractive } from '@/components/products/ProductDetailInt
 import { ProductCard } from '@/components/products/ProductCard';
 import { Reveal } from '@/components/ui/Reveal';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
@@ -120,6 +121,7 @@ export default async function SpecificProductPage({ params }: SpecificProductPag
           )}
         </div>
       </section>
+      <PageFaq slug="product_pages" />
     </div>
   );
 }

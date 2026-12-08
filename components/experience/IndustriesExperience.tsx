@@ -6,11 +6,10 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { industriesPage } from '@/lib/cms/pages/industries';
-import type { CmsPageContent } from '@/lib/cms/registry';
+import { CMS_PAGES, type CmsPageContent } from '@/lib/cms/registry';
 
 const INDUSTRIES_DEFAULTS = Object.fromEntries(
-  Object.entries(industriesPage.sections).map(([key, section]) => [key, section.content])
+  Object.entries(CMS_PAGES.industries.sections).map(([key, section]) => [key, section.content])
 ) as CmsPageContent<'industries'>;
 import { productCategories } from '@/lib/data/products';
 import { buildTextReveals, refreshOnSettle } from './experience-motion';

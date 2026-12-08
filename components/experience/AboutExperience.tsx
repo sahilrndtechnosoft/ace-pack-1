@@ -5,11 +5,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { aboutPage } from '@/lib/cms/pages/about';
-import type { CmsPageContent } from '@/lib/cms/registry';
+import { CMS_PAGES, type CmsPageContent } from '@/lib/cms/registry';
 
 const ABOUT_DEFAULTS = Object.fromEntries(
-  Object.entries(aboutPage.sections).map(([key, section]) => [key, section.content])
+  Object.entries(CMS_PAGES.about.sections).map(([key, section]) => [key, section.content])
 ) as CmsPageContent<'about'>;
 import { buildTextReveals, refreshOnSettle } from './experience-motion';
 import { buildAboutMotion } from './about-motion';

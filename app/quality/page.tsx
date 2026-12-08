@@ -2,6 +2,7 @@ import React from 'react';
 import { Metadata } from 'next';
 import { QualityClient } from '@/components/sections/QualityClient';
 import { getPageContent, cmsMetadata } from '@/lib/db/content';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,5 +18,10 @@ export function generateMetadata(): Promise<Metadata> {
 
 export default async function QualityPage() {
   const { content, hidden } = await getPageContent('quality');
-  return <QualityClient content={content} hidden={hidden} />;
+  return (
+    <>
+      <QualityClient content={content} hidden={hidden} />
+      <PageFaq slug="quality" />
+    </>
+  );
 }

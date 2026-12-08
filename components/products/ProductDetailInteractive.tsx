@@ -522,18 +522,24 @@ export const ProductDetailInteractive: React.FC<ProductDetailInteractiveProps> =
             </div>
 
             {/* Data sheet request: opens the document popup (sent after admin approval). */}
-            <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:items-center sm:gap-3">
+            <div className="mt-2 flex flex-col gap-4 rounded-2xl border border-[#E6DBC6] bg-[#FAF8F4] p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex min-w-0 items-start gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6DBC6] bg-white text-[#b99750]" aria-hidden="true">
+                  <FileDown className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold leading-snug text-[var(--ace-ink)]">{product.name}</p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-gray-500">{t.datasheetNote}</p>
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => setCatalogueOpen(true)}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#b99750] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#a6843e] cursor-pointer"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#b99750] px-5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#a6843e] cursor-pointer"
               >
-                <FileDown className="w-4 h-4" aria-hidden="true" />
+                <FileDown className="h-4 w-4" aria-hidden="true" />
                 <span>{t.datasheetButtonText}</span>
               </button>
-              <span className="text-[11px] text-gray-500">
-                {t.datasheetNote}
-              </span>
             </div>
           </div>
 

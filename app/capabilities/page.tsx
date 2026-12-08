@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { getPageContent, cmsMetadata } from '@/lib/db/content';
 import { Cpu, Wrench, ShieldCheck, Flame, Layers, Sparkles, CheckCircle2 } from 'lucide-react';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 const staticMetadata: Metadata = {
   title: 'Manufacturing Capabilities | Ace Packaging Injection Moulding & Toolroom',
@@ -64,6 +65,7 @@ export default async function CapabilitiesPage() {
           )}
         </div>
       </section>
+      <PageFaq slug="capabilities" />
     </div>
   );
 }

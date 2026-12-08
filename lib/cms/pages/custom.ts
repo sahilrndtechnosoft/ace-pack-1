@@ -1,13 +1,14 @@
 // Pages an admin creates from "Website Pages → Create New Page". They render at /<slug>
 // through app/[slug]/page.tsx using this simple template: a banner plus content blocks.
 import { bannerSection, DEFAULT_BANNER_IMAGE } from './shared';
+import { pageFaqSection } from './page-faq';
 
 // URL paths already owned by the website's code; custom pages can never use (or delete) these.
 export const BUILT_IN_SLUGS = [
   'home', 'admin', 'api', 'uploads', 'about', 'about-us', 'aboutus', 'blog', 'blogs', 'capabilities', 'categories',
   'contact', 'contact-us', 'contactus', 'customization', 'downloads', 'events', 'exhibitions', 'faq', 'gallery',
   'industries', 'oem', 'plastic-food-containers', 'privacy', 'process', 'products', 'quality', 'terms',
-  'tools', 'blog-old', 'robots.txt', 'sitemap.xml', 'favicon.ico',
+  'tools', 'product_pages', 'blog-old', 'robots.txt', 'sitemap.xml', 'favicon.ico',
 ];
 
 export function isBuiltInSlug(slug: string): boolean {
@@ -28,6 +29,7 @@ export function customPageDef(title: string) {
           button: { text: '', link: '' },
         },
       },
+      page_faq: pageFaqSection,
     },
   };
 }
@@ -35,4 +37,5 @@ export function customPageDef(title: string) {
 export type CustomPageContent = {
   banner: ReturnType<typeof customPageDef>['sections']['banner']['content'];
   content: ReturnType<typeof customPageDef>['sections']['content']['content'];
+  page_faq: ReturnType<typeof customPageDef>['sections']['page_faq']['content'];
 };

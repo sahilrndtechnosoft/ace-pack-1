@@ -5,6 +5,7 @@ import { PageBanner } from '@/components/ui/PageBanner';
 import { blogPosts, combineBlogs } from '@/lib/data/blogs';
 import { BlogCatalogClient } from '@/components/sections/BlogCatalogClient';
 import { getCmsBlogs, cmsMetadata, getPageContent } from '@/lib/db/content';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,6 +45,7 @@ export default async function BlogsListingPage() {
           <BlogCatalogClient initialPosts={posts} />
         </div>
       </section>
+      <PageFaq slug="blog" />
     </div>
   );
 }

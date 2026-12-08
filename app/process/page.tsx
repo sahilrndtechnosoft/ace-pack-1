@@ -17,6 +17,7 @@ import {
   Clock,
   Gauge,
 } from 'lucide-react';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 const staticMetadata: Metadata = {
   title: 'Manufacturing Process | Sheet Extrusion & Thermoforming | Ace Packaging',
@@ -194,6 +195,7 @@ export default async function ProcessPage() {
         </div>
       </section>
       )}
+      <PageFaq slug="process" />
     </div>
   );
 }

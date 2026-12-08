@@ -1,6 +1,5 @@
 'use client';
-import { categoriesPage } from '@/lib/cms/pages/catalogue';
-import type { CmsPageContent } from '@/lib/cms/registry';
+import { CMS_PAGES, type CmsPageContent } from '@/lib/cms/registry';
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -16,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 const modelCount = productCategories.reduce((n, c) => n + c.products.length, 0);
 
 const CATEGORIES_DEFAULTS = Object.fromEntries(
-  Object.entries(categoriesPage.sections).map(([key, section]) => [key, section.content])
+  Object.entries(CMS_PAGES.categories.sections).map(([key, section]) => [key, section.content])
 ) as CmsPageContent<'categories'>;
 
 interface CategoryMeta {

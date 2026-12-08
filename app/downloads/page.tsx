@@ -4,6 +4,7 @@ import { PageBanner } from '@/components/ui/PageBanner';
 import { downloadGroups, isCertificateDownload, type DownloadItem } from '@/lib/data/downloads';
 import { getCmsDownloads, cmsMetadata, getPageContent, getSiteText } from '@/lib/db/content';
 import { DownloadsClient, type DownloadsClientGroup } from '@/components/sections/DownloadsClient';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,6 +78,7 @@ export default async function DownloadsPage() {
           <DownloadsClient groups={groups} />
         </div>
       </section>
+      <PageFaq slug="downloads" />
     </div>
   );
 }

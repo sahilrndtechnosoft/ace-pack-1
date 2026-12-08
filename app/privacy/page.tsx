@@ -4,6 +4,7 @@ import { CheckCircle2, FileText, Lock, ShieldCheck } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { LegalDocument } from '@/components/sections/LegalDocument';
 import { getPageContent, cmsMetadata } from '@/lib/db/content';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 const staticMetadata: Metadata = {
   title: 'Privacy Policy | Ace Packaging Solutions',
@@ -26,6 +27,7 @@ export default async function PrivacyPolicyPage() {
         <PageBanner title={banner.title} subtitle={banner.subtitle} badge={banner.badge} bgImage={banner.bgImage} breadcrumbs={[{ name: 'Privacy Policy', href: '/privacy' }]} />
       )}
       {!hidden.includes('document') && <LegalDocument doc={document} icons={CLAUSE_ICONS} />}
+      <PageFaq slug="privacy" />
     </div>
   );
 }

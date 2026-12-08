@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ProductsExperience from '@/components/experience/ProductsExperience';
 import { getCmsCategories, getPageContent, cmsMetadata } from '@/lib/db/content';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +19,11 @@ export default async function ProductsPage() {
     getCmsCategories(),
     getPageContent('products'),
   ]);
-  return <ProductsExperience initialCategories={categories} content={cmsData.content}
-      hidden={cmsData.hidden} />;
+  return (
+    <>
+      <ProductsExperience initialCategories={categories} content={cmsData.content}
+      hidden={cmsData.hidden} />
+      <PageFaq slug="products" />
+    </>
+  );
 }

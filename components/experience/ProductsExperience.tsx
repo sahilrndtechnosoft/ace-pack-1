@@ -1,9 +1,8 @@
 'use client';
-import { productsPage } from '@/lib/cms/pages/catalogue';
-import type { CmsPageContent } from '@/lib/cms/registry';
+import { CMS_PAGES, type CmsPageContent } from '@/lib/cms/registry';
 
 const PRODUCTS_DEFAULTS = Object.fromEntries(
-  Object.entries(productsPage.sections).map(([key, section]) => [key, section.content])
+  Object.entries(CMS_PAGES.products.sections).map(([key, section]) => [key, section.content])
 ) as CmsPageContent<'products'>;
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';

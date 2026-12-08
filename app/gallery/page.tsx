@@ -6,6 +6,7 @@ import { PageBanner } from '@/components/ui/PageBanner';
 import { HorizontalGallery } from '@/components/gallery/HorizontalGallery';
 import { InquiryButton } from '@/components/ui/InquiryButton';
 import { getPageContent, cmsMetadata } from '@/lib/db/content';
+import { PageFaq } from '@/components/sections/PageFaq';
 
 const staticMetadata: Metadata = {
   title: 'Container Visual Gallery | Ace Packaging Food Packaging',
@@ -74,6 +75,7 @@ export default async function GalleryPage() {
           </div>
         </div>
       </section>}
+      <PageFaq slug="gallery" />
     </div>
   );
 }
