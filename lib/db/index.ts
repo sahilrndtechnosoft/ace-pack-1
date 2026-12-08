@@ -2,6 +2,7 @@ import mysql from 'mysql2/promise';
 import { seedDatabase } from './seed';
 import { CMS_PAGES, SEO_ONLY_PAGES } from '../cms/registry';
 import { customPageDef, isBuiltInSlug } from '../cms/pages/custom';
+import { LEGACY_BLANK_FAQ_JSON, pageFaqDefault } from '../cms/pages/page-faq';
 
 let pool: mysql.Pool | null = null;
 let initialized = false;
@@ -412,6 +413,23 @@ async function syncCmsRegistry(db: mysql.Pool): Promise<void> {
       );
     }
   }
+  // FAQ rows created before defaults existed (still blank) get the default questions; edited rows are untouched.
+  for (const [slug, page] of Object.entries(CMS_PAGES)) {
+    const faq = (page.sections as Record<string, { content: unknown }>).page_faq;
+    if (!faq) continue;
+    const json = JSON.stringify(faq.content);
+    await db.query(
+      `UPDATE sections SET draft_content = ?, published_content = ?, updated_at = NOW()
+       WHERE id = ? AND draft_content = ? AND published_content = ?`,
+      [json, json, `sec_${slug}_page_faq`, LEGACY_BLANK_FAQ_JSON, LEGACY_BLANK_FAQ_JSON]
+    );
+  }
+  const generalFaq = JSON.stringify(pageFaqDefault);
+  await db.query(
+    `UPDATE sections SET draft_content = ?, published_content = ?, updated_at = NOW()
+     WHERE section_key = 'page_faq' AND draft_content = ? AND published_content = ?`,
+    [generalFaq, generalFaq, LEGACY_BLANK_FAQ_JSON, LEGACY_BLANK_FAQ_JSON]
+  );
   // Admin-created pages get rows for sections added to their template later (e.g. FAQ).
   const [customRows] = await db.query('SELECT slug, title FROM pages');
   for (const { slug, title } of customRows as Array<{ slug: string; title: string }>) {
